@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masterclass Ambev · IA na prática</title>
+<link rel="stylesheet" href="../../design-system/css/inteli-exec.css">
+<link rel="stylesheet" href="../../design-system/assets/fonts/objetos/objetos.css">
+<style>
+/* Estilos sob medida deste deck. Cada slide sob medida é estilizado só pelo seu id.
+   Os slides dos artigos vêm do Essencial na Prática (Turing), do workshop de professores (ENIAC e a máquina-criança)
+   e da Zoox (GPT-3 e ReAct, com o grifo em três passos). */
+
+/* ---- Slides institucionais: a imagem oficial ocupa o slide inteiro ---- */
+#inst-quem-somos .inst, #inst-unidades .inst, #inst-parceiros .inst { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- Quem conduz ---- */
+#professor .foto-p { position: absolute; left: 200px; top: 260px; width: 380px; height: 380px; border-radius: 50%; object-fit: cover;
+  box-shadow: 0 16px 40px rgba(46, 38, 64, .18); }
+#professor .bio { position: absolute; left: 650px; top: 0; bottom: 0; width: 880px; display: flex; flex-direction: column; justify-content: center; }
+#professor .bio .nome { font-family: var(--f-capitulo); font-size: 84px; line-height: 1.05; }
+#professor .bio .cargo { font-size: 34px; color: var(--texto-suave); margin-top: 8px; }
+#professor .bio ul { list-style: none; margin-top: 36px; display: flex; flex-direction: column; gap: 14px; }
+#professor .bio li { font-size: 32px; line-height: 1.3; padding-left: 30px; position: relative; }
+#professor .bio li::before { content: ""; position: absolute; left: 0; top: .55em; width: 12px; height: 12px; border-radius: 50%; background: var(--coral); }
+#professor .bio .link { display: flex; align-items: center; gap: 18px; font-size: 32px; font-weight: 700; margin-top: 34px; white-space: nowrap; }
+#professor .bio .link svg { width: 48px; height: 48px; flex: none; }
+#professor .qr-linkedin { position: absolute; right: 64px; bottom: 80px; width: 150px; height: 150px; image-rendering: pixelated; }
+
+/* ---- Turing (1950): a primeira página do artigo ---- */
+#artigo-turing { --fundo: var(--cinza-medio); }
+#artigo-turing .objeto {
+  left: 200px; right: 200px; top: 56px; height: 1000px; padding: 64px 110px;
+  font-family: "EB Garamond", Georgia, serif; color: #1a1a1a; text-align: center;
+}
+#artigo-turing .cab { display: flex; justify-content: space-between; font-size: 24px; letter-spacing: .06em; }
+#artigo-turing .revista { font-size: 104px; letter-spacing: .32em; margin: 26px 0 0 .32em; line-height: 1.1; }
+#artigo-turing .sub { font-size: 22px; letter-spacing: .16em; padding-bottom: 26px; border-bottom: 1.5px solid #1a1a1a; }
+#artigo-turing .titulo-artigo { font-size: 40px; font-weight: 400; letter-spacing: .08em; margin-top: 44px; }
+#artigo-turing .autor { font-size: 26px; letter-spacing: .14em; margin-top: 14px; }
+#artigo-turing .secao { font-size: 32px; font-style: italic; margin-top: 46px; }
+#artigo-turing .frase { font-size: 38px; text-align: left; margin-top: 22px; text-indent: 1.5em; }
+#artigo-turing .frase .cap { font-variant: small-caps; letter-spacing: .04em; }
+
+/* ---- ENIAC: foto de ponta a ponta ---- */
+#eniac { --fundo: #000; }
+#eniac .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
+
+/* ---- Jogo da imitação: a mesma cena em passos (montada pelo script do jogo) ---- */
+.jogo .parede { position: absolute; left: 656px; top: 170px; width: 8px; height: 600px; background: var(--cinza-escuro); border-radius: 4px; }
+.jogo .figura { position: absolute; top: 360px; width: 240px; margin-left: -120px; text-align: center; }
+.jogo .figura svg { display: block; width: 200px; height: 300px; margin: 0 auto; }
+.jogo .figura .nome { font-weight: 800; font-size: 32px; margin-top: 14px; }
+.jogo .papel { position: absolute; top: 719px; width: 240px; margin-left: -120px; text-align: center; font-size: 28px; font-weight: 700; }
+.jogo .papel.engana { color: var(--coral-texto); }
+.jogo .papel.verdade { color: var(--roxo); }
+.jogo .cartas { position: absolute; left: 470px; top: 420px; width: 380px; height: 220px; }
+.jogo .cartas svg { width: 100%; height: 100%; overflow: visible; }
+.jogo .balao {
+  position: absolute; left: 360px; top: 262px; transform: translateX(-50%);
+  background: var(--branco); border-radius: 22px; padding: 18px 34px; white-space: nowrap;
+  font-weight: 800; font-size: 36px; box-shadow: 0 10px 30px rgba(46, 38, 64, .12);
+}
+.jogo .balao::after {
+  content: ""; position: absolute; left: 50%; bottom: -18px; margin-left: -14px;
+  border: 14px solid transparent; border-top-color: var(--branco); border-bottom: 0; border-top-width: 20px;
+}
+
+/* ---- Corpo de artigo: trechos grifados um a um, o resto desfocado ---- */
+.corpo-artigo { --fundo: var(--cinza-medio); }
+.corpo-artigo .objeto {
+  left: 200px; right: 200px; top: -40px; height: 1000px; padding: 190px 110px 0;
+  font-family: "EB Garamond", Georgia, serif; font-size: 37px; line-height: 1.55; color: #1a1a1a; text-align: left;
+}
+.corpo-artigo p { text-indent: 1.5em; }
+.corpo-artigo .desfocado, .corpo-artigo .trecho {
+  filter: blur(3.5px); color: #4a4a4a; padding: 0 .06em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  transition: filter .45s ease, color .45s ease, background-color .45s ease;
+}
+.corpo-artigo:is([data-estado="1"], [data-estado="2"], [data-estado="3"]) .t1 {
+  filter: none; color: #1a1a1a;
+  background: linear-gradient(transparent 14%, rgba(255, 69, 69, .30) 14%, rgba(255, 69, 69, .30) 90%, transparent 90%);
+}
+.corpo-artigo .marcadores { display: none; }
+.corpo-artigo.compacto .objeto { font-size: 36px; line-height: 1.5; padding-top: 110px; }
+.corpo-artigo p + p { margin-top: .4em; }
+.corpo-artigo sup { font-size: .6em; line-height: 0; vertical-align: .7em; }
+
+/* ---- Capas de documento (GPT-3 e ReAct): página branca, cabeçalho nítido, resumo grifado em passos ---- */
+.capa-doc { --fundo: var(--cinza-medio); }
+.capa-doc .objeto { left: 200px; right: 200px; top: 56px; height: 1000px; padding: 56px 100px 0; font-family: "EB Garamond", Georgia, serif; color: #1a1a1a; }
+.capa-doc .borrado { filter: blur(3px); color: #4a4a4a; }
+.resumo-grifos span { filter: blur(3.5px); color: #4a4a4a; padding: 0 .05em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  transition: filter .45s ease, color .45s ease, background-color .45s ease; }
+:is([data-estado="1"], [data-estado="2"], [data-estado="3"], [data-estado="4"]) .resumo-grifos .t1,
+:is([data-estado="2"], [data-estado="3"], [data-estado="4"]) .resumo-grifos .t2,
+:is([data-estado="3"], [data-estado="4"]) .resumo-grifos .t3 {
+  filter: none; color: #1a1a1a;
+  background: linear-gradient(transparent 14%, rgba(255, 69, 69, .30) 14%, rgba(255, 69, 69, .30) 90%, transparent 90%);
+}
+.capa-doc .carimbo { position: absolute; left: 26px; top: 60px; transform-origin: left top; transform: rotate(90deg) translateY(-100%);
+  font-family: "Courier Prime", monospace; font-size: 22px; color: #8a8a8a; white-space: nowrap; }
+.capa-doc .titulo-c { text-align: center; font-size: 58px; font-weight: 600; line-height: 1.15; }
+.capa-doc .resumo-t { text-align: center; font-weight: 600; font-size: 25px; margin-top: 22px; letter-spacing: .04em; }
+.capa-doc .resumo-x { font-size: 30px; line-height: 1.4; margin-top: 8px; }
+.capa-doc .grade-autores { display: grid; gap: 12px 24px; text-align: center; margin-top: 30px; font-size: 26px; line-height: 1.25; }
+#capa-gpt3 .grade-autores { grid-template-columns: repeat(6, 1fr); font-size: 19px; gap: 4px 12px; }
+#capa-gpt3 .resumo-x { font-size: 28px; }
+#capa-gpt3 .objeto { top: 0; }
+#capa-gpt3 .org { text-align: center; font-size: 26px; margin-top: 12px; }
+#capa-react .conf { font-size: 22px; }
+#capa-react .titulo-c { font-variant: small-caps; letter-spacing: .04em; margin-top: 30px; }
+#capa-react .autores-l { text-align: center; font-size: 26px; margin-top: 20px; line-height: 1.35; }
+#capa-react .resumo-x { font-size: 28px; }
+
+/* ---- Prompt, zero-shot, one-shot e few-shot no formato da Figura 2.1 do GPT-3 ---- */
+.prompt-fig .prompt-f { position: absolute; left: 160px; top: 200px; display: flex; gap: 40px; }
+.prompt-fig .linhas { width: 900px; background: var(--branco); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 30px rgba(46, 38, 64, .10); }
+.prompt-fig .linhas p { display: flex; height: 76px; align-items: center; font-family: var(--f-destaque); font-size: 32px; color: var(--roxo); }
+.prompt-fig .linhas .num { flex: none; width: 64px; height: 100%; display: grid; place-items: center; background: var(--cinza-medio); color: var(--texto-suave); font-size: 28px; }
+.prompt-fig .linhas .txt { padding-left: 28px; white-space: nowrap; }
+.prompt-fig .linhas .vazio { display: inline-block; width: 240px; margin-left: 20px; border-bottom: 3px dotted var(--cinza-escuro); vertical-align: middle; }
+.prompt-fig .rotulos { display: flex; flex-direction: column; }
+.prompt-fig .rotulos p { height: 76px; display: flex; align-items: center; gap: 14px; font-style: italic; font-size: 28px; color: var(--texto-suave); white-space: nowrap; }
+.prompt-fig .rotulos p span { font-style: normal; color: var(--texto-suave); }
+.prompt-fig .rotulos .r3 { height: 228px; }
+.prompt-fig .rotulos .chave { position: relative; }
+.prompt-fig .rotulos .chave::before { content: ""; position: absolute; left: -16px; top: 26px; bottom: 26px; width: 10px;
+  border: 3px solid var(--cinza-escuro); border-left: 0; border-radius: 0 6px 6px 0; }
+.prompt-fig .balao-c { position: absolute; border-radius: 22px; padding: 22px 30px; font-family: var(--f-texto); font-size: 32px; line-height: 1.35; }
+.prompt-fig .balao-c small { display: block; font-family: var(--f-destaque); font-size: 28px; text-transform: uppercase; margin-bottom: 6px; }
+.prompt-fig .modelo { left: 160px; background: var(--roxo); color: var(--branco); }
+.prompt-fig .modelo small { color: var(--lilas); }
+.prompt-fig .modelo.curta { font-size: 44px; font-weight: 800; }
+
+/* ---- Sorteio: o prompt e a resposta à esquerda, as probabilidades da próxima palavra à direita ---- */
+#sorteio .linhas { width: 640px; }
+#sorteio .modelo { width: 640px; min-height: 190px; }
+#sorteio .cursor { color: var(--coral); animation: piscar 1s steps(2) infinite; }
+@keyframes piscar { 50% { opacity: .3; } }
+#sorteio .frase b { color: var(--verde); font-weight: 800; }
+#sorteio .painel-p { position: absolute; left: 880px; right: 120px; top: 200px; }
+#sorteio .tit-p { font-family: var(--f-destaque); font-weight: 700; font-size: 28px; text-transform: uppercase; color: var(--texto-suave); margin-bottom: 18px; }
+#sorteio .barra { display: grid; grid-template-columns: 210px 1fr 96px; align-items: center; gap: 16px; height: 66px; }
+#sorteio .barra .pal { font-family: var(--f-destaque); font-size: 30px; color: var(--roxo); white-space: nowrap; overflow: hidden; }
+#sorteio .barra .trilho { height: 30px; border-radius: 8px; background: var(--cinza-medio); overflow: hidden; }
+#sorteio .barra .cheio { display: block; height: 100%; width: 0; background: var(--lilas); border-radius: 8px; transition: width .25s ease; }
+#sorteio .barra .pct { font-family: var(--f-destaque); font-size: 28px; color: var(--texto-suave); text-align: right; font-variant-numeric: tabular-nums; }
+#sorteio .barra.escolhida .cheio { background: var(--coral); }
+#sorteio .barra.escolhida .pal, #sorteio .barra.escolhida .pct { color: var(--coral-texto); font-weight: 700; }
+#sorteio .acoes { display: flex; align-items: center; gap: 14px; margin-top: 26px; }
+#sorteio .acoes button { width: 64px; height: 64px; border-radius: 14px; border: 3px solid var(--roxo); background: var(--branco); color: var(--roxo);
+  font-size: 28px; cursor: pointer; display: grid; place-items: center; }
+#sorteio .acoes button[data-s="uma"] { background: var(--roxo); color: var(--branco); }
+#sorteio .acoes button:disabled { opacity: .35; cursor: default; }
+#sorteio .msg-p { font-size: 28px; color: var(--texto-suave); margin-left: 10px; }
+@media print { #sorteio .acoes button, #sorteio .cursor { display: none; } }
+
+/* ---- Sem agir: a mesma pergunta para um modelo que só prevê texto ---- */
+#sem-agir .balao { position: absolute; border-radius: 26px; padding: 26px 34px; font-size: 36px; line-height: 1.3; }
+#sem-agir .balao small { display: block; font-family: var(--f-destaque); font-size: 28px; text-transform: uppercase; margin-bottom: 6px; }
+#sem-agir .voce { right: 120px; top: 190px; max-width: 900px; background: var(--branco); font-weight: 700; }
+#sem-agir .voce small { color: var(--texto-suave); font-weight: 400; }
+#sem-agir .modelo { left: 120px; width: 1040px; background: var(--roxo); color: var(--branco); }
+#sem-agir .modelo small { color: var(--lilas); }
+#sem-agir .m1 { top: 414px; }
+#sem-agir .m2 { top: 686px; }
+#sem-agir .pior { position: absolute; left: 120px; top: 632px; }
+
+/* ---- O ciclo do agente (ReAct): pensa → age → observa; a cada linha do rastro, o nó correspondente acende ---- */
+#ciclo-react .pergunta { position: absolute; left: 120px; top: 120px; width: 1300px; font-weight: 800; font-size: 40px; line-height: 1.2; }
+#ciclo-react svg.ciclo { position: absolute; inset: 0; width: 1600px; height: 900px; }
+#ciclo-react svg .no-c { transition: opacity .35s ease; }
+#ciclo-react:is([data-estado="1"], [data-estado="2"], [data-estado="3"], [data-estado="4"], [data-estado="5"], [data-estado="6"], [data-estado="7"], [data-estado="8"], [data-estado="9"]) svg .no-c { opacity: .25; }
+#ciclo-react:is([data-estado="1"], [data-estado="4"], [data-estado="7"]) svg .n-pe,
+#ciclo-react:is([data-estado="2"], [data-estado="5"], [data-estado="8"]) svg .n-ac,
+#ciclo-react:is([data-estado="3"], [data-estado="6"], [data-estado="9"]) svg .n-ob { opacity: 1; }
+#ciclo-react .rastro { position: absolute; left: 720px; top: 220px; width: 820px; display: grid; grid-template-columns: 170px 1fr; row-gap: 12px; align-items: baseline; }
+#ciclo-react .rastro b { justify-self: start; padding: 0 12px; border-radius: 8px; font-family: var(--f-destaque); font-size: 28px; text-transform: uppercase; }
+#ciclo-react .rastro span { font-size: 30px; line-height: 1.25; }
+#ciclo-react .rastro code { font-family: var(--f-destaque); font-size: 28px; }
+#ciclo-react .rastro .pe { background: var(--verde); color: var(--roxo); }
+#ciclo-react .rastro .ac { background: var(--coral-texto); color: var(--branco); }
+#ciclo-react .rastro .ob { background: var(--roxo); color: var(--branco); }
+#ciclo-react .rastro .re { grid-column: 1 / -1; font-weight: 800; font-size: 36px; margin-top: 10px; }
+
+/* ---- Harness para executivos: o modelo sozinho, e em volta dele o que o aplicativo acrescenta, em três verbos ---- */
+#harness .moldura-h { position: absolute; left: 120px; top: 180px; width: 1360px; height: 560px; border: 3px solid var(--roxo); border-radius: 24px; background: var(--branco); }
+#harness .nome-h { position: absolute; left: 150px; top: 196px; font-size: 30px; font-weight: 800; }
+#harness .nome-h span { display: block; font-weight: 400; color: var(--texto-suave); }
+#harness .modelo { position: absolute; left: 620px; top: 214px; width: 360px; height: 96px; border-radius: 20px; background: var(--lilas); color: var(--roxo);
+  display: grid; place-items: center; font-weight: 800; font-size: 40px; z-index: 2; }
+#harness .sozinho { position: absolute; left: 0; right: 0; top: 340px; text-align: center; font-size: 34px; color: var(--texto-suave); }
+#harness .verbo { position: absolute; top: 350px; width: 410px; height: 360px; border-radius: 20px; padding: 30px 32px; display: flex; flex-direction: column; gap: 14px; }
+#harness .verbo b { font-size: 56px; font-weight: 800; line-height: 1; }
+#harness .verbo p { font-size: 30px; line-height: 1.3; }
+#harness .le { left: 150px; background: var(--roxo); color: var(--branco); }
+#harness .le p { color: var(--cinza-medio); }
+#harness .faz { left: 595px; background: var(--cinza-claro); }
+#harness .acessa { left: 1040px; background: var(--branco); border: 4px solid var(--coral); }
+#harness .acessa b { color: var(--coral-texto); }
+#harness .verbo p small { display: block; margin-top: 10px; font-size: 28px; color: var(--texto-suave); font-style: italic; }
+#harness .conclusao { position: absolute; left: 120px; right: 120px; top: 772px; font-size: 38px; font-weight: 800; }
+
+/* ---- Conectores: o agente no meio e, em volta, dois logos de cada tipo de lugar a que ele se liga ---- */
+#conectores svg.linhas { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; pointer-events: none; }
+#conectores svg.linhas path { stroke: var(--cinza-escuro); stroke-width: 4; stroke-dasharray: 10 10; fill: none; }
+#conectores .hub { position: absolute; left: 660px; top: 310px; width: 280px; height: 280px; border-radius: 50%; background: var(--roxo); color: var(--branco);
+  display: grid; place-items: center; text-align: center; font-weight: 800; font-size: 60px; letter-spacing: -.01em; line-height: 1; }
+#conectores .no { position: absolute; width: 320px; height: 160px; border-radius: 22px; background: var(--branco);
+  display: flex; align-items: center; justify-content: center; gap: 44px; box-shadow: 0 10px 30px rgba(46, 38, 64, .08); }
+#conectores .no img { width: 96px; height: 96px; }
+#conectores .esq { left: 120px; } #conectores .dir { left: 1160px; }
+#conectores .l1 { top: 140px; } #conectores .l2 { top: 370px; } #conectores .l3 { top: 600px; }
+
+/* ---- O caso da demonstração: quem é a empresa (à esquerda) e a dor do fechamento (à direita) ---- */
+#caso .empresa { position: absolute; left: 120px; top: 190px; width: 560px; height: 560px; border-radius: 24px; background: var(--roxo); color: var(--branco);
+  padding: 44px 46px; display: flex; flex-direction: column; gap: 22px; }
+#caso .empresa small, #caso .dor small { font-family: var(--f-destaque); font-weight: 700; font-size: 28px; text-transform: uppercase; }
+#caso .empresa small { color: var(--verde); }
+#caso .empresa b { font-family: var(--f-capitulo); font-size: 64px; line-height: 1.05; font-weight: 400; }
+#caso .empresa p { font-size: 32px; line-height: 1.3; color: var(--cinza-medio); }
+#caso .dor { position: absolute; left: 760px; right: 120px; top: 190px; display: flex; flex-direction: column; gap: 24px; }
+#caso .dor small { color: var(--coral-texto); }
+#caso .dor .estouro { font-weight: 800; font-size: 60px; line-height: 1.1; }
+#caso .dor .pergunta-d { font-size: 36px; line-height: 1.3; }
+#caso .dor .onde { margin-top: 10px; padding: 28px 32px; border-radius: 18px; background: var(--branco); font-size: 32px; line-height: 1.3; }
+#caso .dor .onde b { font-weight: 800; }
+
+/* ---- Os atos da demonstração: o prompt numa caixa e um botão que copia o prompt inteiro ---- */
+.ato .rotulo-termo { left: 120px; top: 110px; }
+.ato .tit-a { position: absolute; left: 120px; top: 168px; width: 1360px; font-weight: 800; font-size: 56px; line-height: 1.1; }
+.ato .pasta { position: absolute; left: 120px; top: 256px; font-family: var(--f-destaque); font-size: 28px; color: var(--texto-suave); }
+.ato .prompt-a { position: absolute; left: 120px; right: 120px; top: 330px; background: var(--branco); border-radius: 18px; padding: 34px 40px;
+  font-family: var(--f-destaque); font-size: 32px; line-height: 1.45; color: var(--roxo); box-shadow: 0 10px 30px rgba(46, 38, 64, .10); }
+.ato .copiar { position: absolute; right: 120px; bottom: 70px; font-family: var(--f-destaque); font-weight: 700; font-size: 28px; text-transform: uppercase;
+  padding: 14px 30px; border-radius: 12px; border: 3px solid var(--roxo); background: var(--roxo); color: var(--branco); cursor: pointer; }
+.ato .copiar.ok { background: var(--verde); border-color: var(--verde); color: var(--roxo); }
+@media print { .ato .copiar { display: none; } }
+/* Ato 3: o prompt é longo; o slide mostra só as cinco partes, e o botão copia o texto inteiro */
+#ato-3 .partes { position: absolute; left: 120px; right: 120px; top: 330px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+#ato-3 .parte { height: 330px; border-radius: 18px; background: var(--branco); padding: 28px 26px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 10px 30px rgba(46, 38, 64, .08); }
+#ato-3 .parte b { font-family: var(--f-destaque); font-weight: 700; font-size: 28px; text-transform: uppercase; color: var(--coral-texto); }
+#ato-3 .parte span { font-size: 30px; line-height: 1.25; }
+
+/* ---- O que mudou: as três respostas lado a lado ---- */
+#o-que-mudou .tit-m { position: absolute; left: 116px; top: 130px; font-family: var(--f-capitulo); font-size: 76px; line-height: 1; }
+#o-que-mudou .colunas-m { position: absolute; left: 120px; right: 120px; top: 270px; display: flex; gap: 32px; }
+#o-que-mudou .col { flex: 1; height: 390px; border-radius: 22px; padding: 34px 36px; display: flex; flex-direction: column; gap: 16px; }
+#o-que-mudou .col small { font-family: var(--f-destaque); font-weight: 700; font-size: 28px; text-transform: uppercase; }
+#o-que-mudou .col b { font-size: 44px; font-weight: 800; line-height: 1.1; }
+#o-que-mudou .col span { font-size: 30px; line-height: 1.3; }
+#o-que-mudou .c1 { background: var(--branco); border: 4px dashed var(--coral); }
+#o-que-mudou .c1 small { color: var(--coral-texto); }
+#o-que-mudou .c2 { background: var(--branco); }
+#o-que-mudou .c2 small, #o-que-mudou .c3 small { color: var(--texto-suave); }
+#o-que-mudou .c3 { background: var(--roxo); color: var(--branco); }
+#o-que-mudou .c3 small { color: var(--verde); }
+#o-que-mudou .c3 span { color: var(--cinza-medio); }
+
+/* ---- Obrigado ---- */
+#obrigado .tit-ob { position: absolute; left: 120px; top: 300px; font-family: var(--f-capitulo); font-size: 140px; line-height: 1; }
+</style>
+</head>
+<body>
+<main class="deck">
+
+  <!-- Boas-vindas (tela oficial) -->
+  <section class="slide boas-vindas sem-numero">
+    <div class="bloco-cinza"></div>
+    <div class="conteudo">
+      <img class="logo" src="../../design-system/assets/img/logo-exec-escuro-coral.png" alt="inteli EXEC">
+      <h1 class="capitulo">Bem-vindos!<br>Do chat ao<br><b class="moldura">agente</b></h1>
+    </div>
+    <p class="rodape">Masterclass · Finanças e Gente<br>Ambev Nordeste</p>
+    <aside class="notas">Masterclass online de 1 hora, com a turma reunida em sala em Fortaleza. Se a mensagem institucional vier no começo, os três slides seguintes são dela; se vier no fim, pule para o "Quem conduz".</aside>
+  </section>
+
+  <!-- Institucional Inteli Exec (slides oficiais, os mesmos da Zoox) -->
+  <section class="slide sem-numero" id="inst-quem-somos" data-modelo="slide-institucional">
+    <img class="inst" src="assets/institucional-quem-somos.jpg" alt="Quem somos: Inteli, organização sem fins lucrativos que forma os futuros líderes de tecnologia">
+    <aside class="notas">Mensagem institucional do Inteli Exec, cerca de 10 minutos (não é fala do professor).</aside>
+  </section>
+
+  <section class="slide sem-numero" id="inst-unidades" data-modelo="slide-institucional">
+    <img class="inst" src="assets/institucional-unidades.jpg" alt="Unidades de negócio do Inteli: Graduação, Educação Continuada e Pesquisa Aplicada e de Fronteira">
+    <aside class="notas">Institucional: as unidades de negócio.</aside>
+  </section>
+
+  <section class="slide sem-numero" id="inst-parceiros" data-modelo="slide-institucional">
+    <img class="inst" src="assets/institucional-parceiros.jpg" alt="Parceiros do Inteli Exec e depoimentos de alunos; mais de 4.000 gestores e executivos capacitados">
+    <aside class="notas">Institucional: empresas parceiras e depoimentos.</aside>
+  </section>
+
+  <!-- Quem conduz -->
+  <section class="slide" id="professor" data-modelo="quem-conduz">
+    <img class="logo" src="../../design-system/assets/img/logo-exec-escuro-coral.png" alt="inteli EXEC">
+    <img class="foto-p" src="assets/rodrigo-nicola.jpg" alt="Foto de Rodrigo Nicola">
+    <div class="bio">
+      <p class="rotulo-termo" style="position:static; margin-bottom:14px">Quem conduz</p>
+      <p class="nome">Rodrigo Nicola</p>
+      <p class="cargo">Professor · Inteli</p>
+      <ul>
+        <li>Engenharia de controle e automação (Mauá)</li>
+        <li>Mestrado em aeronáutica e mecatrônica (ITA)</li>
+        <li>Robótica e inteligência física</li>
+        <li>No Inteli desde 2022</li>
+      </ul>
+      <p class="link"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="9" fill="#2e2640"/><rect x="10" y="19" width="6" height="19" fill="#ffffff"/><circle cx="13" cy="12" r="3.6" fill="#ffffff"/><path d="M21 19h6v3c1.2-2 3.4-3.5 6.4-3.5 4.6 0 6.6 3 6.6 8V38h-6V27.6c0-2.6-.9-4.2-3.2-4.2-2.5 0-3.8 1.8-3.8 4.4V38h-6z" fill="#ffffff"/></svg>Rodrigo Mangoni Nicola</p>
+    </div>
+    <img class="qr-linkedin" src="assets/qr-linkedin.png" alt="QR code para o LinkedIn de Rodrigo Mangoni Nicola">
+    <aside class="notas">Trinta segundos. O combinado com o Wender: é uma provocação, não um treinamento. O time já fez treinamentos básicos de IA; hoje é ver o que vem depois do chat, com um exemplo de finanças rodando ao vivo.</aside>
+  </section>
+
+
+  <!-- A primeira página do artigo de Turing -->
+  <section class="slide" id="artigo-turing" data-modelo="pagina-de-artigo">
+    <div class="objeto sangra" aria-hidden="true">
+      <div class="cab"><span>VOL. LIX. No. 236.]</span><span>[October, 1950</span></div>
+      <p class="revista">MIND</p>
+      <p class="sub">A QUARTERLY REVIEW OF PSYCHOLOGY AND PHILOSOPHY</p>
+      <p class="titulo-artigo">I.—COMPUTING MACHINERY AND INTELLIGENCE</p>
+      <p class="autor">BY A. M. TURING</p>
+      <p class="secao passo" data-passo="1">1. The Imitation Game.</p>
+      <p class="frase passo" data-passo="2"><span class="cap">I propose</span> to consider the question, ‘Can machines think?’</p>
+    </div>
+    <aside class="notas">Turing, A. M. (1950). Computing Machinery and Intelligence. Mind, 59(236), 433–460. A provocação começa em 1950: "as máquinas podem pensar?". Repare no ano: é a pergunta de 75 anos atrás, feita quando o computador era o do próximo slide.</aside>
+  </section>
+
+  <!-- ENIAC: só a imagem -->
+  <section class="slide sem-numero" id="eniac" data-modelo="foto-inteira">
+    <img class="foto" src="assets/eniac.jpg" alt="ENIAC, com Glen Beck e Betty Snyder, no Ballistic Research Laboratory">
+    <aside class="notas">ENIAC (1945). Foto: U.S. Army, domínio público. Glen Beck e Betty Snyder programando a máquina. Era isto que existia quando o Turing fez a pergunta: uma sala inteira, programada à mão, trocando cabos.</aside>
+  </section>
+
+  <!-- Jogo da imitação: um slide, contado em passos (cena montada pelo script do jogo) -->
+  <section class="slide jogo" id="jogo-da-imitacao" data-modelo="jogo-da-imitacao">
+    <img class="logo" src="../../design-system/assets/img/logo-exec-escuro-coral.png" alt="inteli EXEC">
+    <aside class="notas">0: o interrogador fica numa sala separada e só se comunica por mensagens escritas.
+      1: ele precisa descobrir quem é o homem e quem é a mulher.
+      2: o homem tenta enganá-lo; a mulher tenta ajudá-lo.
+      3: Turing, "What will happen when a machine takes the part of A in this game?" O jogo continua o mesmo: o interrogador quer saber quem é quem. A questão passa a ser se a máquina consegue enganá-lo com o mesmo êxito que um ser humano. Pergunta para a sala: quantos de vocês já receberam um e-mail ou um relatório sem saber se foi uma pessoa ou uma IA que escreveu?</aside>
+  </section>
+
+  <!-- Corpo do artigo: a máquina-criança (seção 7, Learning Machines) -->
+  <section class="slide sem-numero corpo-artigo compacto" id="corpo-turing-crianca" data-modelo="corpo-de-artigo">
+    <div class="objeto sangra" aria-hidden="true">
+      <p lang="en"><span class="trecho">As I have explained, the problem is mainly one of programming. […] Estimates of the storage capacity of the brain vary from 10<sup>10</sup> to 10<sup>15</sup> binary digits.</span> <span class="desfocado">[…]</span> <span class="trecho">Our problem then is to find out how to programme these machines to play the game. At my present rate of working I produce about a thousand digits of programme a day,</span> <span class="desfocado">so that about sixty workers, working steadily through the fifty years might accomplish the job, if nothing went into the wastepaper basket.</span> <span class="trecho">Some more expeditious method seems desirable.</span></p>
+      <p lang="en"><span class="trecho t1">Instead of trying to produce a programme to simulate the adult mind, why not rather try to produce one which simulates the child’s? If this were then subjected to an appropriate course of education one would obtain the adult brain.</span> <span class="desfocado">Presumably the child brain is something like a notebook as one buys it from the stationer’s. Rather little mechanism, and lots of blank sheets.</span></p>
+      <span class="marcadores"><i class="passo" data-passo="1"></i></span>
+    </div>
+    <aside class="notas">Ainda no artigo de 1950, seção 7 ("Learning Machines"). O Turing faz a conta: programar à mão uma mente adulta levaria uns sessenta programadores trabalhando por cinquenta anos. Passo 1, o grifo: em vez de programar a mente adulta, simular a de uma criança e educá-la. É a ideia de aprendizado de máquina, setenta anos antes do ChatGPT: a máquina não é programada regra a regra, ela aprende com exemplos. Os […] marcam trechos omitidos.</aside>
+  </section>
+
+
+  <!-- Language Models are Few-Shot Learners (2020): a capa, com o resumo grifado -->
+  <section class="slide sem-numero capa-doc" id="capa-gpt3" data-modelo="capa-de-documento">
+    <div class="objeto sangra" aria-hidden="true">
+      <p class="carimbo">arXiv:2005.14165 [cs.CL] 28 May 2020</p>
+      <p class="titulo-c" style="margin-top:10px">Language Models are Few-Shot Learners</p>
+      <div class="grade-autores"><p>Tom B. Brown</p><p>Benjamin Mann</p><p>Nick Ryder</p><p>Melanie Subbiah</p><p>Jared Kaplan</p><p>Prafulla Dhariwal</p><p>Arvind Neelakantan</p><p>Pranav Shyam</p><p>Girish Sastry</p><p>Amanda Askell</p><p>Sandhini Agarwal</p><p>Ariel Herbert-Voss</p><p>Gretchen Krueger</p><p>Tom Henighan</p><p>Rewon Child</p><p>Aditya Ramesh</p><p>Daniel M. Ziegler</p><p>Jeffrey Wu</p><p>Clemens Winter</p><p>Christopher Hesse</p><p>Mark Chen</p><p>Eric Sigler</p><p>Mateusz Litwin</p><p>Scott Gray</p><p>Benjamin Chess</p><p>Jack Clark</p><p>Christopher Berner</p><p>Sam McCandlish</p><p>Alec Radford</p><p>Ilya Sutskever</p><p>Dario Amodei</p></div>
+      <p class="org">OpenAI</p>
+      <p class="resumo-t">Abstract</p>
+      <p class="resumo-x resumo-grifos" lang="en"><span>Recent work has demonstrated substantial gains on many NLP tasks and benchmarks by</span> <span class="t1">pre-training on a large corpus of text followed by fine-tuning on a specific task.</span> <span>While typically task-agnostic in architecture,</span> <span class="t1">this method still requires task-specific fine-tuning datasets of thousands or tens of thousands of examples.</span> <span>By contrast,</span> <span class="t2">humans can generally perform a new language task from only a few examples or from simple instructions</span> <span>– something which current NLP systems still largely struggle to do. Here we show that</span> <span class="t3">scaling up language models greatly improves task-agnostic, few-shot performance</span><span>, sometimes even reaching competitiveness with prior state-of-the-art fine-tuning approaches. Specifically, we train</span> <span class="t3">GPT‑3</span><span>, an autoregressive language model with 175 billion parameters,</span> <span class="t3">10x more than any previous non-sparse language model</span><span>, and test its performance in the few-shot setting.</span></p>
+      <span class="marcadores" style="display:none"><i class="passo" data-passo="1"></i><i class="passo" data-passo="2"></i><i class="passo" data-passo="3"></i></span>
+    </div>
+    <aside class="notas">Brown et al. (2020), "Language Models are Few-Shot Learners", OpenAI, 31 autores. É o avô do ChatGPT. O grifo marca a mensagem em três passos. 1 Antes: cada tarefa precisava de um modelo ajustado com milhares de exemplos · 2 Pessoas não funcionam assim: aprendem com poucos exemplos ou uma instrução simples · 3 A virada: escalar. Com 175 bilhões de parâmetros, o modelo passa a resolver tarefas novas só com o que está escrito no pedido. É a máquina-criança do Turing, educada com a internet inteira.</aside>
+  </section>
+
+  <!-- Só o prompt: o modelo não sabe o que fazer (Figura 2.1 do artigo do GPT-3) -->
+  <section class="slide prompt-fig" id="prompt-queijo" data-modelo="prompt-em-caixa">
+    <img class="logo" src="../../design-system/assets/img/logo-exec-escuro-coral.png" alt="inteli EXEC">
+    <p class="rotulo-termo" style="left:160px; top:110px">prompt</p>
+    <div class="prompt-f">
+      <div class="linhas"><p><span class="num">1</span><span class="txt">queijo =&gt;</span></p></div>
+      <div class="rotulos"><p><span>←</span>prompt</p></div>
+    </div>
+    <p class="balao-c modelo" style="top:320px; width:900px"><small>Modelo</small>Queijo é um alimento feito a partir do leite coalhado. Existem centenas de tipos, como o minas, o parmesão e o gorgonzola.</p>
+    <aside class="notas">No formato da Figura 2.1 do artigo do GPT-3 (lá, de inglês para francês: sea otter =&gt; loutre de mer, cheese =&gt;). Só o prompt, "queijo =&gt;": o modelo não sabe o que você quer e fala sobre queijo.</aside>
+  </section>
+
+  <!-- A resposta é sorteada palavra a palavra -->
+  <section class="slide prompt-fig" id="sorteio" data-modelo="sorteio-de-palavras" data-max-palavras="40">
+    <img class="logo" src="../../design-system/assets/img/logo-exec-escuro-coral.png" alt="inteli EXEC">
+    <p class="rotulo-termo" style="left:160px; top:110px">probabilidade</p>
+    <div class="prompt-f">
+      <div class="linhas"><p><span class="num">1</span><span class="txt">queijo =&gt;</span></p></div>
+    </div>
+    <p class="balao-c modelo" style="top:320px"><small>Modelo</small><span class="frase"></span><span class="cursor">▍</span></p>
+    <div class="painel-p">
+      <p class="tit-p">próxima palavra</p>
+      <div class="barras"></div>
+      <div class="acoes">
+        <button type="button" data-s="uma" title="Sortear a próxima palavra">▶</button>
+        <button type="button" data-s="frase" title="Sortear a frase inteira">⏭</button>
+        <button type="button" data-s="zerar" title="Recomeçar">↺</button>
+        <p class="msg-p"></p>
+      </div>
+    </div>
+    <aside class="notas">O mesmo "queijo =&gt;". O modelo não escolhe a resposta inteira: a cada passo, ele calcula a probabilidade de cada palavra seguinte e sorteia uma. A seta para a direita (ou ▶) sorteia uma palavra por vez; com a frase fechada, a próxima seta passa de slide. Faça uma vez, aperte ↺ e faça de novo: a mesma pergunta dá outra resposta. Guarde isto para a demonstração: quando falta informação, o modelo não fica em silêncio, ele completa com o mais plausível. Num fechamento de custos, plausível não é o mesmo que certo. Valores ilustrativos.</aside>
+  </section>
+
+  <!-- Zero-shot -->
+  <section class="slide prompt-fig" id="zero-shot" data-modelo="prompt-em-caixa">
+    <img class="logo" src="../../design-system/assets/img/logo-exec-escuro-coral.png" alt="inteli EXEC">
+    <p class="rotulo-termo" style="left:160px; top:110px">zero-shot</p>
+    <div class="prompt-f">
+      <div class="linhas"><p><span class="num">1</span><span class="txt">Traduza do português para o inglês:</span></p><p><span class="num">2</span><span class="txt">queijo =&gt; <i class="vazio"></i></span></p></div>
+      <div class="rotulos"><p><span>←</span>descrição da tarefa</p><p><span>←</span>prompt</p></div>
+    </div>
+    <p class="balao-c modelo" style="top:396px; width:900px"><small>Modelo</small>Queijo, em inglês, é “cheese”.</p>
+    <aside class="notas">Zero-shot: uma descrição da tarefa, nenhum exemplo. O modelo acerta a tarefa, mas responde do jeito dele, numa frase.</aside>
+  </section>
+
+  <!-- One-shot -->
+  <section class="slide prompt-fig" id="one-shot" data-modelo="prompt-em-caixa">
+    <img class="logo" src="../../design-system/assets/img/logo-exec-escuro-coral.png" alt="inteli EXEC">
+    <p class="rotulo-termo" style="left:160px; top:110px">one-shot</p>
+    <div class="prompt-f">
+      <div class="linhas"><p><span class="num">1</span><span class="txt">Traduza do português para o inglês:</span></p><p><span class="num">2</span><span class="txt">lontra-marinha =&gt; sea otter</span></p><p><span class="num">3</span><span class="txt">queijo =&gt; <i class="vazio"></i></span></p></div>
+      <div class="rotulos"><p><span>←</span>descrição da tarefa</p><p><span>←</span>exemplo</p><p><span>←</span>prompt</p></div>
+    </div>
+    <p class="balao-c modelo curta" style="top:472px"><small>Modelo</small>cheese</p>
+    <aside class="notas">One-shot: a descrição e um exemplo. Com um exemplo, a resposta já vem no formato do exemplo: só a tradução.</aside>
+  </section>
+
+  <!-- Few-shot -->
+  <section class="slide prompt-fig" id="few-shot" data-modelo="prompt-em-caixa">
+    <img class="logo" src="../../design-system/assets/img/logo-exec-escuro-coral.png" alt="inteli EXEC">
+    <p class="rotulo-termo" style="left:160px; top:110px">few-shot</p>
+    <div class="prompt-f">
+      <div class="linhas"><p><span class="num">1</span><span class="txt">Traduza do português para o inglês:</span></p><p><span class="num">2</span><span class="txt">lontra-marinha =&gt; sea otter</span></p><p><span class="num">3</span><span class="txt">hortelã-pimenta =&gt; peppermint</span></p><p><span class="num">4</span><span class="txt">girafa de pelúcia =&gt; plush giraffe</span></p><p><span class="num">5</span><span class="txt">queijo =&gt; <i class="vazio"></i></span></p></div>
+      <div class="rotulos"><p><span>←</span>descrição da tarefa</p><p class="r3 chave"><span>←</span>exemplos</p><p><span>←</span>prompt</p></div>
+    </div>
+    <p class="balao-c modelo curta" style="top:624px"><small>Modelo</small>cheese</p>
+    <aside class="notas">Few-shot: a descrição e alguns exemplos. O modelo não é retreinado: tudo acontece dentro do pedido. A mensagem do artigo para o time: o resultado depende do contexto que vocês dão. A política, os exemplos, o formato do book: é isso que concentra a probabilidade na resposta certa.</aside>
+  </section>
+
+
+  <!-- ReAct (2022): a capa, com o resumo grifado -->
+  <section class="slide sem-numero capa-doc" id="capa-react" data-modelo="capa-de-documento">
+    <div class="objeto sangra" aria-hidden="true">
+      <p class="carimbo">arXiv:2210.03629 [cs.CL] 6 Oct 2022</p>
+      <p class="conf">Published as a conference paper at ICLR 2023</p>
+      <p class="titulo-c">ReAct: Synergizing Reasoning and Acting in Language Models</p>
+      <p class="autores-l">Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, Yuan Cao<br><span class="borrado">Princeton University · Google Research, Brain team</span></p>
+      <p class="resumo-t">ABSTRACT</p>
+      <p class="resumo-x resumo-grifos" lang="en"><span>While large language models (LLMs) have demonstrated impressive performance across tasks in language understanding and interactive decision making,</span> <span class="t1">their abilities for reasoning (e.g. chain-of-thought prompting) and acting (e.g. action plan generation) have primarily been studied as separate topics.</span> <span>In this paper,</span> <span class="t2">we explore the use of LLMs to generate both reasoning traces and task-specific actions in an interleaved manner, allowing for greater synergy between the two:</span> <span>reasoning traces help the model induce, track, and update action plans as well as handle exceptions, while</span> <span class="t3">actions allow it to interface with and gather additional information from external sources such as knowledge bases or environments.</span> <span>We apply our approach, named ReAct, to a diverse set of language and decision making tasks and demonstrate its effectiveness over state-of-the-art baselines in addition to improved human interpretability and trustworthiness.</span></p>
+      <span class="marcadores" style="display:none"><i class="passo" data-passo="1"></i><i class="passo" data-passo="2"></i><i class="passo" data-passo="3"></i></span>
+    </div>
+    <aside class="notas">Yao et al. (2022), "ReAct: Synergizing Reasoning and Acting in Language Models", ICLR 2023. O grifo marca a mensagem em três passos. 1 Até ali, raciocinar e agir eram estudados separadamente · 2 A proposta: o modelo pensa e age de forma intercalada · 3 E é a ação que deixa ele buscar informação fora de si, em bases de dados e sistemas: em vez de inventar, ele consulta. É a base do que hoje chamamos de agente.</aside>
+  </section>
+
+  <!-- Sem agir: um modelo que só prevê o próximo texto -->
+  <section class="slide" id="sem-agir" data-modelo="conversa-sem-ferramenta" data-max-palavras="50">
+    <img class="logo" src="../../design-system/assets/img/logo-exec-escuro-coral.png" alt="inteli EXEC">
+    <p class="rotulo-termo" style="left:120px; top:110px">só prevê texto</p>
+    <p class="balao voce"><small>Você</small>Ache uma hora esta semana para eu revisar o orçamento.</p>
+    <p class="balao modelo m1"><small>Modelo</small>Não tenho acesso à sua agenda. Cole aqui os seus compromissos da semana que eu procuro um horário.</p>
+    <p class="rotulo-termo pior passo" data-passo="1">ou, pior:</p>
+    <p class="balao modelo m2 passo" data-passo="1"><small>Modelo</small>Que tal quinta, às 10h? Costuma ser um horário tranquilo.</p>
+    <aside class="notas">Um pedido simples, para um modelo que só faz o que vimos até aqui: prever o próximo texto. Ele não vê a sua agenda, então a melhor resposta possível é devolver o trabalho para você: cole a sua rotina aqui. É o uso que a maioria faz hoje, copiando e colando do Excel. Passo 1: e a resposta pior, que também acontece: ele não pede nada e inventa um horário, com toda a confiança. É o sorteio do slide do queijo. O ReAct propõe o contrário: em vez de inventar, o modelo age, vai buscar e só então responde.</aside>
+  </section>
+
+  <!-- O ciclo de um agente (ReAct): pensa, age, observa -->
+  <section class="slide" id="ciclo-react" data-modelo="diagrama-em-passos" data-max-palavras="75">
+    <img class="logo" src="../../design-system/assets/img/logo-exec-escuro-coral.png" alt="inteli EXEC">
+    <p class="pergunta">Ache uma hora esta semana para eu revisar o orçamento.</p>
+    <svg class="ciclo" viewBox="0 0 1600 900" aria-hidden="true">
+      <defs><marker id="seta-cy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2e2640"/></marker></defs>
+      <path d="M425 400 Q 520 470 515 560" fill="none" stroke="#2e2640" stroke-width="5" marker-end="url(#seta-cy)"/>
+      <path d="M476 690 Q 370 735 266 690" fill="none" stroke="#2e2640" stroke-width="5" marker-end="url(#seta-cy)"/>
+      <path d="M225 560 Q 220 470 312 402" fill="none" stroke="#2e2640" stroke-width="5" marker-end="url(#seta-cy)"/>
+      <g class="no-c n-pe"><circle cx="370" cy="330" r="74" fill="#89cea5"/><text x="370" y="341" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="30" fill="#2e2640">pensa</text></g><g class="no-c n-ac"><circle cx="560" cy="640" r="74" fill="#d63333"/><text x="560" y="651" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="30" fill="#ffffff">age</text></g><g class="no-c n-ob"><circle cx="180" cy="640" r="74" fill="#2e2640"/><text x="180" y="651" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="30" fill="#ffffff">observa</text></g>
+      <text class="passo" data-passo="11" x="370" y="555" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="28" letter-spacing="2" fill="#d63333">AGENTE</text>
+    </svg>
+    <div class="rastro">
+      <b class="pe passo" data-passo="1">pensa</b><span class="passo" data-passo="1">Preciso ver a agenda da semana.</span>
+      <b class="ac passo" data-passo="2">age</b><span class="passo" data-passo="2"><code>ler_agenda("esta semana")</code></span>
+      <b class="ob passo" data-passo="3">observa</b><span class="passo" data-passo="3">livre: terça 16h, quinta 8h e 14h</span>
+      <b class="pe passo" data-passo="4">pensa</b><span class="passo" data-passo="4">Qual tem mais folga em volta?</span>
+      <b class="ac passo" data-passo="5">age</b><span class="passo" data-passo="5"><code>ler_agenda("terça", "quinta")</code></span>
+      <b class="ob passo" data-passo="6">observa</b><span class="passo" data-passo="6">terça 16h colada; quinta 8h livre</span>
+      <b class="pe passo" data-passo="7">pensa</b><span class="passo" data-passo="7">Quinta às 8h. Reservo o horário.</span>
+      <b class="ac passo" data-passo="8">age</b><span class="passo" data-passo="8"><code>criar_evento("quinta 8h")</code></span>
+      <b class="ob passo" data-passo="9">observa</b><span class="passo" data-passo="9">evento criado</span>
+      <p class="re passo" data-passo="10">Reservei quinta, das 8h às 9h.</p>
+    </div>
+    <aside class="notas">O ciclo do ReAct. Um agente pensa, age (usa uma ferramenta), observa o resultado e decide o próximo passo, até responder. A cada linha do rastro, o nó correspondente acende. 1 a 3: ele lê a agenda da semana e acha três buracos · 4 a 6: decide sozinho que revisar orçamento pede folga em volta, e olha terça e quinta de perto · 7 a 9: reserva o horário. Repare: ninguém pediu para ele criar o evento, ele decidiu. É bom ou é ruim? 10: a resposta · 11: o nome desse ciclo: agente.</aside>
+  </section>
+
+  <!-- Harness, para executivos: o modelo sozinho só escreve; o aplicativo em volta dele lê, faz e acessa -->
+  <section class="slide" id="harness" data-modelo="harness-tres-verbos" data-max-palavras="70">
+    <img class="logo" src="../../design-system/assets/img/logo-exec-escuro-coral.png" alt="inteli EXEC">
+    <p class="rotulo-termo" style="left:120px; top:110px">harness</p>
+    <div class="moldura-h passo" data-passo="1"></div>
+    <p class="nome-h passo" data-passo="1">Harness <span>o aplicativo em volta do modelo</span></p>
+    <div class="modelo">Modelo</div>
+    <p class="sozinho passo" data-passo="0" data-sai="1">Sozinho, ele só lê e escreve texto.</p>
+    <div class="verbo le passo" data-passo="1"><b>Lê</b><p>as suas instruções, os documentos e a conversa</p></div>
+    <div class="verbo faz passo" data-passo="2"><b>Faz</b><p>busca na web, calcula, cria arquivos e e-mails</p></div>
+    <div class="verbo acessa passo" data-passo="3"><b>Acessa</b><p>a sua agenda, o e-mail e os sistemas da empresa<small>com a sua permissão</small></p></div>
+    <p class="conclusao passo" data-passo="4">ChatGPT, Gemini, Claude e Copilot são harnesses.</p>
+    <aside class="notas">Passo 0: o modelo, sozinho, é um texto que entra e um texto que sai. Ele não abre arquivo, não lembra da semana passada, não vê a sua planilha. Passo 1: o harness é tudo o que o aplicativo põe em volta dele. Primeiro, o que ele lê: instruções e documentos. Passo 2: depois, o que ele faz: buscar, calcular, escrever um arquivo. Passo 3: e o que ele acessa: a agenda, o e-mail, o SAP. Isso só acontece com uma permissão que alguém deu. Passo 4: o Copilot que vocês usam é um harness. O que muda de um uso básico para um uso avançado é o que vocês ligam nele.</aside>
+  </section>
+
+  <!-- Conectores: o agente no meio e, em volta, dois logos de cada tipo de lugar a que ele se liga (Simple Icons) -->
+  <section class="slide" id="conectores" data-modelo="hub-de-conectores" data-max-palavras="20">
+    <img class="logo" src="../../design-system/assets/img/logo-exec-escuro-coral.png" alt="inteli EXEC">
+    <svg class="linhas" viewBox="0 0 1600 900" aria-hidden="true">
+      <path class="passo" data-passo="1" d="M680,380 L440,220"/><path class="passo" data-passo="2" d="M660,450 L440,450"/><path class="passo" data-passo="3" d="M680,520 L440,680"/>
+      <path class="passo" data-passo="4" d="M920,380 L1160,220"/><path class="passo" data-passo="5" d="M940,450 L1160,450"/><path class="passo" data-passo="6" d="M920,520 L1160,680"/>
+    </svg>
+    <div class="hub">agente</div>
+    <div class="no esq l1 passo" data-passo="1"><img src="assets/logos/googlecalendar.svg" alt="Google Agenda"><img src="assets/logos/microsoftoutlook.svg" alt="Outlook"></div>
+    <div class="no esq l2 passo" data-passo="2"><img src="assets/logos/googledrive.svg" alt="Google Drive"><img src="assets/logos/microsoftonedrive.svg" alt="OneDrive"></div>
+    <div class="no esq l3 passo" data-passo="3"><img src="assets/logos/slack.svg" alt="Slack"><img src="assets/logos/microsoftteams.svg" alt="Microsoft Teams"></div>
+    <div class="no dir l1 passo" data-passo="4"><img src="assets/logos/salesforce.svg" alt="Salesforce"><img src="assets/logos/sap.svg" alt="SAP"></div>
+    <div class="no dir l2 passo" data-passo="5"><img src="assets/logos/microsoftexcel.svg" alt="Excel"><img src="assets/logos/powerbi.svg" alt="Power BI"></div>
+    <div class="no dir l3 passo" data-passo="6"><img src="assets/logos/google.svg" alt="Busca do Google"><img src="assets/logos/wikipedia.svg" alt="Wikipedia"></div>
+    <aside class="notas">O que o "acessa" quer dizer na prática. Uma categoria por passo. À esquerda, o que é seu: 1 a agenda · 2 os arquivos · 3 as conversas. À direita, o que é da empresa: 4 os sistemas (SAP como ERP) · 5 os dados (Excel, Power BI) · 6 a web. O padrão técnico que liga a IA a um sistema se chama MCP: é a tomada. A demonstração a seguir liga um agente ao ERP de uma cervejaria fictícia por MCP. A frase para fechar: cada linha é um acesso que alguém autorizou.</aside>
+  </section>
+
+
+  <!-- O caso: quem é a Cervejaria Mandacaru (fictícia) e a dor do fechamento -->
+  <section class="slide" id="caso" data-modelo="caso-empresa-e-dor" data-max-palavras="60">
+    <img class="logo" src="../../design-system/assets/img/logo-exec-escuro-coral.png" alt="inteli EXEC">
+    <p class="rotulo-termo" style="left:120px; top:110px">o caso</p>
+    <div class="empresa"><small>a empresa · fictícia</small><b>Cervejaria Mandacaru</b><p>Três fábricas no Nordeste: Litoral, Sertão e Agreste.</p><p>Custos em cinco pacotes: energia, malte, latas, manutenção e frete.</p></div>
+    <div class="dor">
+      <small>a dor</small>
+      <p class="estouro">Novembro fechou R$ 1,6 milhão acima do orçado.</p>
+      <p class="pergunta-d passo" data-passo="1">A diretoria quer saber hoje: <b>por quê?</b></p>
+      <p class="onde passo" data-passo="2">A planilha mostra <b>quanto</b> cada pacote desviou. O <b>porquê</b> está no sistema: na produção e nos contratos.</p>
+    </div>
+    <aside class="notas">A Cervejaria Mandacaru é inventada, mas a dor é a de vocês. Três fábricas, cinco pacotes de custo, e o fechamento de novembro estourou R$ 1,6 milhão. Passo 1: a pergunta de toda reunião de fechamento: por quê? Passo 2: a planilha diz onde está o desvio, mas não o motivo. O motivo está espalhado: a produção de cada fábrica está num lugar, os contratos de fornecimento em outro. Vamos fazer o mesmo pedido à IA quatro vezes, mudando só o que ela tem nas mãos. O terminal já deve estar aberto em ~/demo-masterclass (roteiro em masterclass-ambev/demo/README.md).</aside>
+  </section>
+
+  <!-- Ato 1: só a planilha -->
+  <section class="slide ato" id="ato-1" data-modelo="prompt-para-copiar" data-max-palavras="80">
+    <img class="logo" src="../../design-system/assets/img/logo-exec-escuro-coral.png" alt="inteli EXEC">
+    <p class="rotulo-termo">ato 1</p>
+    <p class="tit-a">Só a planilha</p>
+    <p class="pasta">~/demo-masterclass/1-so-a-planilha</p>
+    <p class="prompt-a">Sou do time de planejamento e performance e apresento o fechamento de custos de novembro hoje para a diretoria. Os números estão em custos-novembro.csv. Me diga os principais desvios contra o orçado e a causa de cada um.</p>
+    <button type="button" class="copiar">copiar prompt</button>
+    <aside class="notas">No terminal: cd ~/demo-masterclass/1-so-a-planilha e claude. Cole o prompt. A pasta só tem a planilha. Ele faz a conta direito e separa preço de volume, mas a causa não está na planilha: no ensaio, ele ofereceu hipóteses com cara de resposta ("bandeira tarifária, fim de contrato no mercado livre ou multa de demanda"; "manutenção corretiva ou parada não planejada"). Algumas até acertam por acaso, mas nenhuma foi conferida. E ele não tem como saber que a Litoral produziu 8,8% a mais, o que muda a leitura do maior desvio. Pergunte à sala: quantas dessas hipóteses chegariam à diretoria como fato? É o sorteio do queijo: quando falta informação, a IA completa com o mais plausível. Modelos bons avisam que é hipótese; nem todos avisam.</aside>
+  </section>
+
+  <!-- Ato 2: o mesmo pedido, com o ERP ligado por MCP -->
+  <section class="slide ato" id="ato-2" data-modelo="prompt-para-copiar" data-max-palavras="80">
+    <img class="logo" src="../../design-system/assets/img/logo-exec-escuro-coral.png" alt="inteli EXEC">
+    <p class="rotulo-termo">ato 2</p>
+    <p class="tit-a">Com o sistema</p>
+    <p class="pasta">~/demo-masterclass/2-com-o-erp</p>
+    <p class="prompt-a">Analise o fechamento de custos industriais de novembro e me diga os principais desvios contra o orçado e a causa de cada um.</p>
+    <button type="button" class="copiar">copiar prompt</button>
+    <aside class="notas">/exit, cd ../2-com-o-erp e claude. A pasta só tem a configuração do MCP que liga o agente ao ERP. Mostre o ciclo do ReAct na tela: ele consulta os custos, depois a produção, depois os contratos, uma ferramenta por vez. No ensaio, achou as causas reais: o malte da Litoral acompanha a produção (+8,8%, o custo por hectolitro ficou igual); a energia do Sertão subiu porque o contrato no mercado livre venceu em 31/10 e a fábrica foi para o mercado cativo, com bandeira vermelha; o frete do Agreste, pelo gatilho do diesel (reajuste de 19,3%). Repare no que ainda escapa: na manutenção da Litoral, que não tem explicação no ERP, ele escreveu "uma hipótese plausível é mais manutenção corretiva". Ainda é um palpite, no meio de fatos.</aside>
+  </section>
+
+  <!-- Ato 3: o prompt certo -->
+  <section class="slide ato" id="ato-3" data-modelo="prompt-para-copiar" data-max-palavras="80">
+    <img class="logo" src="../../design-system/assets/img/logo-exec-escuro-coral.png" alt="inteli EXEC">
+    <p class="rotulo-termo">ato 3</p>
+    <p class="tit-a">Com o prompt certo</p>
+    <p class="pasta">~/demo-masterclass/2-com-o-erp · /clear antes</p>
+    <div class="partes">
+      <div class="parte"><b>Papel</b><span>analista de planejamento e performance</span></div>
+      <div class="parte"><b>Tarefa</b><span>orçado contra realizado de novembro</span></div>
+      <div class="parte"><b>Fonte</b><span>só o ERP: custos, produção e contratos</span></div>
+      <div class="parte"><b>Regras</b><span>conta em Python; causa só com dado do ERP</span></div>
+      <div class="parte"><b>Formato</b><span>desvios, causa ou pergunta</span></div>
+    </div>
+    <template class="prompt-completo">Você é analista de planejamento e performance da Cervejaria Mandacaru.
+
+Tarefa: analise o orçado contra o realizado dos custos industriais de novembro, por fábrica e por pacote.
+
+Fonte: só o ERP. Use consultar_custos; para desvios de volume, consultar_producao; para desvios de preço, consultar_contratos.
+
+Regras:
+- Calcule em Python: variação em R$ e %, efeito preço e efeito volume.
+- Desvio relevante: acima de 5% e de R$ 50 mil.
+- Causa só com dado do ERP. Sem dado, a causa vira pergunta para o dono do pacote.
+
+Formato: tabela dos desvios relevantes; para cada um, o que o ERP explica ou a pergunta; no fim, as perguntas para os donos dos pacotes.</template>
+    <button type="button" class="copiar">copiar prompt</button>
+    <aside class="notas">Digite /clear para começar uma conversa limpa e cole o prompt (o botão copia o texto inteiro; o slide mostra só as cinco partes). É o few-shot do GPT-3 aplicado: papel, tarefa, fonte, regras e formato. No ensaio, ele calculou em Python, filtrou os quatro desvios relevantes, explicou três com dado do ERP e transformou a manutenção da Litoral em perguntas para o dono do pacote: por que as ordens de serviço subiram 19,7% se a produção subiu 8,8%? Achou até uma coisa que ninguém pediu: no frete do Agreste, as viagens subiram 2,1% enquanto a produção caiu. Separou o que sabe do que não sabe.</aside>
+  </section>
+
+
+  <!-- Ato 4: o prompt certo vira skill -->
+  <section class="slide ato" id="ato-4" data-modelo="prompt-para-copiar" data-max-palavras="80">
+    <img class="logo" src="../../design-system/assets/img/logo-exec-escuro-coral.png" alt="inteli EXEC">
+    <p class="rotulo-termo">ato 4</p>
+    <p class="tit-a">Com a skill</p>
+    <p class="pasta">~/demo-masterclass/3-com-a-skill</p>
+    <p class="prompt-a">Analise o orçado contra o realizado de novembro das nossas fábricas.</p>
+    <button type="button" class="copiar">copiar prompt</button>
+    <aside class="notas">/exit, cd ../3-com-a-skill e claude. Mesmo ERP, mas agora a pasta tem uma skill: o prompt do ato 3, guardado como procedimento. Por isso o pedido cabe numa linha. Mostre na tela que ele carrega a skill antes de consultar o ERP. O resultado do ensaio foi o mesmo do ato 3. É o que o time pode fazer no Copilot amanhã: o passo a passo da página traz essa skill pronta, numa versão que lê a planilha. Qualquer tarefa que vocês repetem todo mês vira uma skill.</aside>
+  </section>
+
+  <!-- O que mudou entre as três respostas -->
+  <section class="slide" id="o-que-mudou" data-modelo="tres-colunas" data-max-palavras="60">
+    <img class="logo" src="../../design-system/assets/img/logo-exec-escuro-coral.png" alt="inteli EXEC">
+    <p class="tit-m">O mesmo pedido, três respostas</p>
+    <div class="colunas-m">
+      <div class="col c1 passo" data-passo="1"><small>só a planilha</small><b>Chuta a causa</b><span>com cara de resposta, sem saber o que a fábrica produziu</span></div>
+      <div class="col c2 passo" data-passo="2"><small>com o sistema</small><b>Acha a causa nos dados</b><span>na produção e nos contratos, antes de responder</span></div>
+      <div class="col c3 passo" data-passo="3"><small>com o prompt certo</small><b>Separa fato de palpite</b><span>sem dado no ERP, a causa vira pergunta</span></div>
+    </div>
+    <aside class="notas">O resumo, um passo por coluna. 1 Sem contexto, a IA completa com o mais plausível: o slide do queijo. 2 Com ferramentas, ela consulta em vez de chutar: o ReAct. 3 Com o contexto e o pedido certos, ela diz o que sabe e pergunta o que não sabe: o GPT-3. A ponte para o programa de janeiro: cada coluna é uma competência que o time vai construir.</aside>
+  </section>
+
+
+
+  <!-- Obrigado -->
+  <section class="slide sem-numero" id="obrigado" data-modelo="obrigado">
+    <img class="logo" src="../../design-system/assets/img/logo-exec-escuro-coral.png" alt="inteli EXEC">
+    <p class="tit-ob">Obrigado!</p>
+    <aside class="notas">Abra para perguntas e mande o link da página com o material do Copilot (rmnicola.github.io/inteli-exec/masterclass-ambev). Se sobrar tempo, peça a cada PPM uma tarefa do mês que ele gostaria de ver rodando como na demonstração: é o ponto de partida do programa.</aside>
+  </section>
+
+</main>
+<script>
+/* Jogo da imitação: a cena inteira num slide, contada em passos.
+   0 = a cena · 1 = "Quem é quem?" · 2 = os papéis · 3 = a máquina entra no lugar do homem. */
+const COR = { roxo: "#2e2640", verde: "#89cea5", pele: "#caced6", cinza: "#b2b6bf", coral: "#ff4545", branco: "#ffffff" };
+const corpo = (cor) => `<path d="M28 300 V236 Q28 176 100 176 Q172 176 172 236 V300 Z" fill="${cor}"/>`;
+const FIGURAS = {
+  homem: `<svg viewBox="0 0 200 300">${corpo(COR.roxo)}<circle cx="100" cy="104" r="50" fill="${COR.pele}"/>
+          <path d="M52 98 Q52 50 100 50 Q148 50 148 98 Q138 72 100 70 Q62 72 52 98 Z" fill="${COR.roxo}"/></svg>`,
+  mulher: `<svg viewBox="0 0 200 300">${corpo(COR.roxo)}
+          <path d="M42 112 Q38 46 100 44 Q162 46 158 112 L160 150 Q160 162 148 162 L52 162 Q40 162 40 150 Z" fill="${COR.roxo}"/>
+          <circle cx="100" cy="110" r="44" fill="${COR.pele}"/>
+          <path d="M56 104 Q58 60 104 58 Q146 60 146 100 Q120 92 98 70 Q86 92 56 104 Z" fill="${COR.roxo}"/></svg>`,
+  interrogador: `<svg viewBox="0 0 200 300">${corpo(COR.verde)}<circle cx="100" cy="104" r="50" fill="${COR.pele}"/>
+          <path d="M52 98 Q52 50 100 50 Q148 50 148 98 Q138 72 100 70 Q62 72 52 98 Z" fill="${COR.verde}"/>
+          <rect x="20" y="262" width="160" height="38" rx="6" fill="${COR.cinza}"/></svg>`,
+  maquina: `<svg viewBox="0 0 200 300"><line x1="100" y1="22" x2="100" y2="52" stroke="${COR.roxo}" stroke-width="6"/>
+          <circle cx="100" cy="18" r="10" fill="${COR.coral}"/>
+          <rect x="44" y="52" width="112" height="100" rx="18" fill="${COR.pele}" stroke="${COR.roxo}" stroke-width="6"/>
+          <circle cx="78" cy="96" r="11" fill="${COR.roxo}"/><circle cx="122" cy="96" r="11" fill="${COR.roxo}"/>
+          <rect x="72" y="124" width="56" height="10" rx="5" fill="${COR.roxo}"/>
+          <rect x="30" y="170" width="140" height="130" rx="18" fill="${COR.roxo}"/>
+          <rect x="70" y="200" width="60" height="40" rx="6" fill="${COR.pele}"/></svg>`,
+};
+const carta = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})">
+  <rect x="-62" y="-42" width="124" height="84" rx="6" fill="${COR.branco}" stroke="${COR.cinza}" stroke-width="2"/>
+  <line x1="-40" y1="-16" x2="40" y2="-16" stroke="${COR.cinza}" stroke-width="5" stroke-linecap="round"/>
+  <line x1="-40" y1="2" x2="40" y2="2" stroke="${COR.cinza}" stroke-width="5" stroke-linecap="round"/>
+  <line x1="-40" y1="20" x2="14" y2="20" stroke="${COR.cinza}" stroke-width="5" stroke-linecap="round"/></g>`;
+const CARTAS = (id) => `<svg viewBox="0 0 380 220">
+  <defs><marker id="ponta-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="${COR.coral}"/></marker></defs>
+  <line x1="10" y1="40" x2="370" y2="40" stroke="${COR.coral}" stroke-width="4" stroke-dasharray="10 10" marker-end="url(#ponta-${id})"/>
+  <line x1="370" y1="190" x2="10" y2="190" stroke="${COR.coral}" stroke-width="4" stroke-dasharray="10 10" marker-end="url(#ponta-${id})"/>
+  ${carta(150, 82, -7)}${carta(232, 146, 6)}</svg>`;
+const passo = (entra, sai) => `data-passo="${entra}"` + (sai ? ` data-sai="${sai}"` : "");
+function figura(x, tipo, nome, passos) {
+  return `<div class="figura${passos ? " passo" : ""}" ${passos || ""} style="left:${x}px">${FIGURAS[tipo]}<p class="nome">${nome}</p></div>`;
+}
+for (const s of document.querySelectorAll(".slide.jogo")) {
+  s.insertAdjacentHTML("beforeend", [
+    `<div class="parede"></div>`, `<div class="cartas">${CARTAS(s.id)}</div>`,
+    figura(360, "interrogador", "Interrogador"),
+    figura(1000, "homem", "Homem", passo(0, 3)),
+    figura(1000, "maquina", "Máquina", passo(3)),
+    figura(1320, "mulher", "Mulher"),
+    `<p class="balao passo" ${passo(1)}>Quem é quem?</p>`,
+    `<p class="papel engana passo" ${passo(2)} style="left:1000px">tenta enganar</p>`,
+    `<p class="papel verdade passo" ${passo(2)} style="left:1320px">fala a verdade</p>`,
+  ].join(""));
+}
+</script>
+<script>
+/* Sorteio da próxima palavra: a cada passo, as cinco palavras mais prováveis e uma sorteada pelo peso.
+   Árvore ilustrativa: [palavra, probabilidade, continuação]; continuação null fecha a frase. */
+(() => {
+  const s = document.getElementById("sorteio");
+  if (!s) return;
+  const PONTO = [[".", .90, null], ["!", .06, null], ["…", .04, null]];
+  const DE_LEITE = [["de", .88, [["leite", .95, PONTO], ["cabra", .05, PONTO]]], ["com", .12, [["leite", .90, PONTO], ["sal", .10, PONTO]]]];
+  const DO_LEITE = [["do", .92, [["leite", .96, PONTO], ["soro", .04, PONTO]]], ["de", .08, [["leite", .90, PONTO], ["vaca", .10, PONTO]]]];
+  const ARVORE = [
+    ["Queijo", .41, [
+      ["é", .72, [
+        ["um", .64, [["alimento", .62, [["feito", .71, DE_LEITE], ["derivado", .29, DO_LEITE]]], ["derivado", .38, DO_LEITE]]],
+        ["feito", .26, DE_LEITE],
+        ["bom", .10, PONTO]]],
+      ["de", .16, [["minas", .55, PONTO], ["cabra", .27, PONTO], ["coalho", .18, PONTO]]],
+      ["vem", .12, [["do", .90, [["leite", .93, PONTO], ["latim", .07, PONTO]]], ["da", .10, [["vaca", .80, PONTO], ["Suíça", .20, PONTO]]]]]]],
+    ["cheese", .19, PONTO],
+    ["goiabada", .16, [["(Romeu", .60, [["e", .97, [["Julieta)", .98, null], ["Julieta", .02, PONTO]]]]], [".", .40, null]]],
+    ["leite", .13, [[",", .58, [["coalho", .60, [["e", .90, [["sal", .80, PONTO], ["tempo", .20, PONTO]]]]], ["fermento", .40, PONTO]]], [".", .42, null]]],
+    ["minas", .11, [[",", .62, [["prato", .50, [["e", .90, [["parmesão", .70, PONTO], ["coalho", .30, PONTO]]]]], ["parmesão", .50, PONTO]]], [".", .38, null]]],
+  ];
+  const fraseEl = s.querySelector(".frase"), barrasEl = s.querySelector(".barras"), msg = s.querySelector(".msg-p");
+  const bts = s.querySelectorAll("[data-s]");
+  let opcoes = ARVORE, ocupado = false, versao = 0;
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  const pct = (p) => `${Math.round(p * 100)}%`.padStart(4, " ");
+  const travar = () => bts.forEach((b) => { b.disabled = b.dataset.s !== "zerar" && (ocupado || !opcoes); });
+
+  function desenhar(lista, animar = true) {
+    barrasEl.innerHTML = "";
+    for (let i = 0; i < 5; i++) {
+      const [pal, p] = lista && lista[i] ? lista[i] : ["", 0];
+      const b = document.createElement("div");
+      b.className = "barra";
+      b.innerHTML = '<span class="pal"></span><span class="trilho"><span class="cheio"></span></span><span class="pct"></span>';
+      b.querySelector(".pal").textContent = pal;
+      b.querySelector(".pct").textContent = pal ? pct(p) : "";
+      b.dataset.p = p;
+      if (!animar) { const c = b.querySelector(".cheio"); c.style.transition = "none"; c.style.width = `${p * 100}%`; }
+      barrasEl.appendChild(b);
+    }
+    if (!animar) return;
+    void barrasEl.offsetWidth;
+    [...barrasEl.children].forEach((b) => { b.querySelector(".cheio").style.width = `${b.dataset.p * 100}%`; });
+  }
+
+  function zerar() {
+    versao++; ocupado = false; opcoes = ARVORE;
+    fraseEl.textContent = ""; msg.textContent = "";
+    desenhar(opcoes, false); travar();
+  }
+
+  async function uma() {
+    if (ocupado || !opcoes) return;
+    const v = versao; ocupado = true; travar();
+    let r = Math.random() * opcoes.reduce((a, o) => a + o[1], 0), i = 0;
+    while (i < opcoes.length - 1 && (r -= opcoes[i][1]) > 0) i++;
+    const [pal, p, prox] = opcoes[i];
+    barrasEl.children[i].classList.add("escolhida");
+    msg.textContent = `sorteada com ${Math.round(p * 100)}%`;
+    await espera(350); if (v !== versao) return;
+    const junto = /^[.,!…]/.test(pal) || fraseEl.textContent === "";
+    fraseEl.querySelectorAll("b").forEach((b) => b.replaceWith(b.textContent));
+    if (!junto) fraseEl.append(" ");
+    const novo = document.createElement("b"); novo.textContent = pal; fraseEl.append(novo);
+    opcoes = prox;
+    await espera(150); if (v !== versao) return;
+    if (opcoes) desenhar(opcoes); else msg.textContent = "fim · ↺ para sortear de novo";
+    ocupado = false; travar();
+  }
+
+  async function frase() {
+    while (opcoes) { const v = versao; await uma(); if (v !== versao) return; await espera(200); }
+  }
+
+  /* A seta sorteia a próxima palavra até o fim da frase; só depois troca de slide. Escuta antes da navegação do deck.js. */
+  document.addEventListener("keydown", (ev) => {
+    if (!s.classList.contains("atual") || !opcoes) return;
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    if (!["ArrowRight", "PageDown", " ", "Enter", "l", "L"].includes(ev.key)) return;
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    if (ev.target.closest && ev.target.closest("button")) ev.target.blur();
+    uma();
+  }, true);
+  s.querySelector('[data-s="uma"]').addEventListener("click", uma);
+  s.querySelector('[data-s="frase"]').addEventListener("click", frase);
+  s.querySelector('[data-s="zerar"]').addEventListener("click", zerar);
+  let eraAtual = s.classList.contains("atual");
+  new MutationObserver(() => {
+    const atual = s.classList.contains("atual");
+    if (atual && !eraAtual) zerar();
+    eraAtual = atual;
+  }).observe(s, { attributes: true, attributeFilter: ["class"] });
+  zerar();
+})();
+</script>
+<script>
+/* Atos da demonstração: o botão copia o prompt do slide. Se houver um <template class="prompt-completo">, copia ele
+   (o slide mostra só o resumo); senão, copia o texto da caixa .prompt-a. */
+for (const bt of document.querySelectorAll(".ato .copiar")) {
+  const slide = bt.closest(".slide");
+  const texto = () => {
+    const t = slide.querySelector("template.prompt-completo");
+    return (t ? t.content.textContent : slide.querySelector(".prompt-a").textContent).trim();
+  };
+  const copiarAntigo = (s) => {
+    const area = document.createElement("textarea");
+    area.value = s; area.style.position = "fixed"; area.style.opacity = "0";
+    document.body.appendChild(area); area.select(); document.execCommand("copy"); area.remove();
+  };
+  bt.addEventListener("click", async (ev) => {
+    ev.stopPropagation();
+    const s = texto();
+    try { await navigator.clipboard.writeText(s); } catch { copiarAntigo(s); }
+    bt.textContent = "copiado"; bt.classList.add("ok"); bt.blur();
+    setTimeout(() => { bt.textContent = "copiar prompt"; bt.classList.remove("ok"); }, 1800);
+  });
+}
+</script>
+<script src="../../design-system/js/deck.js"></script>
+</body>
+</html>

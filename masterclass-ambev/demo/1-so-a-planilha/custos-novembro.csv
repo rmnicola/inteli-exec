@@ -1,0 +1,16 @@
+fabrica,pacote,unidade,volume_orcado,preco_orcado,volume_realizado,preco_realizado
+Fábrica Litoral,Energia elétrica,MWh,4200,610,4310,622
+Fábrica Litoral,Malte,t,2100,2850,2290,2845
+Fábrica Litoral,Latas,mil un.,52000,410,54800,398
+Fábrica Litoral,Manutenção,OS,380,1900,455,2140
+Fábrica Litoral,Frete primário,viagem,1650,1450,1710,1462
+Fábrica Sertão,Energia elétrica,MWh,2600,590,2580,702
+Fábrica Sertão,Malte,t,1300,2850,1270,2860
+Fábrica Sertão,Latas,mil un.,31000,410,30400,412
+Fábrica Sertão,Manutenção,OS,240,1900,236,1880
+Fábrica Sertão,Frete primário,viagem,980,1520,1010,1515
+Fábrica Agreste,Energia elétrica,MWh,1900,600,1880,605
+Fábrica Agreste,Malte,t,950,2850,940,2855
+Fábrica Agreste,Latas,mil un.,22500,410,22100,409
+Fábrica Agreste,Manutenção,OS,170,1900,168,1910
+Fábrica Agreste,Frete primário,viagem,720,1500,735,1790

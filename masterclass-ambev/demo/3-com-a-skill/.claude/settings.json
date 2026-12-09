@@ -1,0 +1,12 @@
+{
+  "enableAllProjectMcpServers": true,
+  "permissions": {
+    "allow": [
+      "mcp__erp__listar_fabricas",
+      "mcp__erp__consultar_custos",
+      "mcp__erp__consultar_producao",
+      "mcp__erp__consultar_contratos",
+      "Bash(python3:*)"
+    ]
+  }
+}

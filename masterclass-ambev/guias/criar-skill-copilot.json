@@ -1,0 +1,75 @@
+{
+  "titulo": "Criando uma skill no Copilot",
+  "resumo": "Ensinar ao Microsoft 365 Copilot um procedimento que você repete todo mês, como a análise do orçado contra o realizado, para que ele siga sempre o mesmo caminho.",
+  "contexto": "Uma skill é um arquivo `SKILL.md` com um nome, uma descrição de quando usar e as instruções, passo a passo. Você escreve uma vez; depois, basta pedir o trabalho em poucas palavras. No Copilot, a skill pode rodar código Python sobre a sua planilha, então as contas saem do cálculo e não da memória do modelo. Este guia usa uma skill pronta e uma planilha fictícia de custos industriais, e termina com você criando a sua.",
+  "passos": [
+    {
+      "titulo": "Confira se você tem acesso",
+      "texto": [
+        "As skills exigem a licença **Microsoft 365 Copilot**, a paga. Quem tem só o Copilot Chat gratuito não vê a opção.",
+        "Abra o Copilot pelo navegador (m365.cloud.microsoft) ou pelo aplicativo Microsoft 365 Copilot, entrando com a conta da empresa."
+      ]
+    },
+    {
+      "titulo": "Baixe a skill e a planilha de exemplo",
+      "texto": [
+        "[A skill de variação de custo industrial](../variacao-custo-industrial.zip): um ZIP com o `SKILL.md`. Não descompacte.",
+        "[A planilha de custos de novembro](../custos-industriais-nov-2026.xlsx): três fábricas fictícias, cinco pacotes de custo, com o volume e o preço orçados e realizados."
+      ],
+      "arquivo": "SKILL.md (o começo)",
+      "codigo": "---\nname: variacao-custo-industrial\ndescription: Analisa a variação entre o orçado e o realizado dos custos industriais por fábrica e por pacote, separando o efeito preço do efeito volume. Use quando pedirem para analisar, explicar ou comentar o orçado contra o realizado, o fechamento do mês ou os desvios de custo de uma planilha.\n---\n\n# Variação de custo industrial\n...",
+      "depois": [
+        "As linhas entre os dois `---` são o cabeçalho. A **descrição** diz ao Copilot *quando* usar a skill; o resto do arquivo diz *como*. Abra o ZIP num editor de texto, se quiser ler tudo: são as regras de cálculo, o formato da saída e o que ele nunca deve fazer, como inventar a causa de um desvio."
+      ]
+    },
+    {
+      "titulo": "Carregue a skill no Copilot",
+      "texto": [
+        "Na **Página Inicial** do Copilot, clique com o botão direito em **Agentes** e escolha **Mais agentes**.",
+        "No menu **Adicionar**, escolha **Carregar habilidade** e envie o arquivo `variacao-custo-industrial.zip`.",
+        "Marque **Permitir que o Copilot use essa habilidade automaticamente**, se a opção aparecer."
+      ],
+      "aviso": "Com a interface em inglês, os nomes são **Home**, **Agents** > **More agents** e **Add** > **Upload skill**."
+    },
+    {
+      "titulo": "Peça a análise",
+      "texto": [
+        "Abra uma conversa nova, anexe a planilha `custos-industriais-nov-2026.xlsx` e peça em poucas palavras. Não explique o método: ele está na skill.",
+        "Se o Copilot não usar a skill sozinho, escolha-a em **Agentes & Habilidades** antes de mandar o pedido."
+      ],
+      "arquivo": "Prompt",
+      "codigo": "Analise o orçado contra o realizado de novembro desta planilha.",
+      "tabela": {
+        "titulo": "Gabarito: os quatro desvios relevantes",
+        "cabecalho": ["Fábrica e pacote", "Variação", "Efeito preço", "Efeito volume"],
+        "linhas": [
+          ["Litoral · Malte", "+R$ 530.050,00 (+8,9%)", "−R$ 11.450,00", "+R$ 541.500,00"],
+          ["Sertão · Energia elétrica", "+R$ 277.160,00 (+18,1%)", "+R$ 288.960,00", "−R$ 11.800,00"],
+          ["Litoral · Manutenção", "+R$ 251.700,00 (+34,9%)", "+R$ 109.200,00", "+R$ 142.500,00"],
+          ["Agreste · Frete primário", "+R$ 235.650,00 (+21,8%)", "+R$ 213.150,00", "+R$ 22.500,00"]
+        ]
+      },
+      "depois": [
+        "Repare no malte da Litoral: o maior desvio em reais é quase todo de **volume**. Se a fábrica produziu mais, o custo subir é boa notícia. A energia do Sertão e o frete do Agreste são de **preço**. São conversas diferentes com o dono de cada pacote.",
+        "Confira se a resposta termina com **perguntas** para o dono do pacote, e não com causas inventadas. É uma das regras da skill."
+      ]
+    },
+    {
+      "titulo": "Crie a sua skill",
+      "texto": [
+        "Pense numa tarefa que você faz toda semana ou todo mês, sempre do mesmo jeito: o book de performance, a conciliação de uma conta, a revisão de um pacote do OBZ, o comentário do fechamento.",
+        "Descreva a tarefa ao Copilot com o prompt abaixo, trocando o que está entre colchetes. Ele monta um rascunho da skill com **Nome**, **Descrição**, **Instruções**, **Fluxo** e **Arquivos incluídos**.",
+        "Leia o rascunho com atenção, corrija o que estiver vago e salve. Depois, teste com um arquivo de verdade e compare com o que você faria à mão."
+      ],
+      "arquivo": "Prompt",
+      "codigo": "Quero criar uma skill para uma tarefa que repito todo mês.\n\nA tarefa: [o que você faz, em uma frase].\nO que recebo: [a planilha ou o relatório, com as colunas principais].\nOs passos, na ordem: [1, 2, 3...].\nO que entrego: [o formato: tabela, e-mail, comentário, slide].\nO que nunca pode acontecer: [por exemplo, inventar número ou causa, arredondar errado].\n\nMonte o rascunho da skill e me pergunte o que faltar antes de salvar.",
+      "aviso": "Use só dados que a política da empresa permite levar ao Copilot. A skill e os arquivos dela ficam guardados no ambiente Microsoft 365 da empresa."
+    }
+  ],
+  "problemas": [
+    ["Não aparece a opção Carregar habilidade.", "A conta não tem a licença Microsoft 365 Copilot, ou o TI bloqueou o recurso. Pergunte ao TI qual dos dois é o caso."],
+    ["O Copilot recusou o ZIP.", "O `SKILL.md` precisa estar na raiz do ZIP, sem uma pasta por cima. Use o arquivo baixado deste guia, sem descompactar e compactar de novo, ou envie o `SKILL.md` sozinho."],
+    ["O Copilot respondeu sem seguir a skill.", "Escolha a skill em **Agentes & Habilidades** antes de pedir. Se precisar fazer isso sempre, reescreva a descrição com as palavras que você usa ao pedir, como fechamento, desvio ou orçado contra realizado."],
+    ["Os números não batem com o gabarito.", "Peça: *mostre o código que você rodou e o resultado de cada linha*. A skill manda calcular em Python; se ele fez a conta de cabeça, peça que refaça rodando o código."]
+  ]
+}

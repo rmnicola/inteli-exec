@@ -193,6 +193,42 @@
           "materiais": []
         }
       ]
+    },
+    {
+      "slug": "masterclass-ambev",
+      "pasta": "masterclass-ambev",
+      "oculto": true,
+      "titulo": "Masterclass Ambev: do chat ao agente",
+      "subtitulo": "Finanças e Gente · Ambev Nordeste · 10 de dezembro",
+      "proposito": "Uma provocação de uma hora: o que já dá para fazer com IA em finanças, além do chat, e o que separa uma resposta plausível de uma resposta certa.",
+      "objetivos": [
+        "**Contexto:** ver por que a mesma pergunta dá respostas diferentes conforme o que a IA tem nas mãos.",
+        "**Ferramentas:** ver um agente consultar um sistema em vez de inventar, ligado por MCP.",
+        "**Para levar:** testar no Copilot uma skill de análise de custos e o caminho para ligar um sistema."
+      ],
+      "apresentacao": "apresentacao/dist/index.html",
+      "materiais": [
+        {
+          "rotulo": "Criando uma skill no Copilot",
+          "tipo": "passo a passo",
+          "link": "criar-skill-copilot/"
+        },
+        {
+          "rotulo": "Ligando um sistema ao Copilot por MCP",
+          "tipo": "passo a passo",
+          "link": "conectar-mcp-copilot/"
+        },
+        {
+          "rotulo": "Skill de variação de custo industrial",
+          "tipo": "ZIP",
+          "arquivo": "skill-copilot/variacao-custo-industrial.zip"
+        },
+        {
+          "rotulo": "Custos industriais de novembro (planilha fictícia)",
+          "tipo": "XLSX",
+          "arquivo": "skill-copilot/custos-industriais-nov-2026.xlsx"
+        }
+      ]
     }
   ]
 }

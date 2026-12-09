@@ -1,0 +1,141 @@
+{
+  "titulo": "Ligando um sistema ao Copilot por MCP",
+  "variantes": [
+    {
+      "id": "chat",
+      "rotulo": "Copilot Chat"
+    },
+    {
+      "id": "studio",
+      "rotulo": "Copilot Studio"
+    }
+  ],
+  "resumo": "Ligar o Microsoft 365 Copilot a um sistema por MCP, para ele consultar dados em vez de chutar, como na demonstração da masterclass. Este guia usa o mesmo ERP fictício da Cervejaria Mandacaru.",
+  "contexto": "MCP (Model Context Protocol) é a tomada padrão que liga uma IA a um sistema: o sistema descreve as ferramentas que oferece, como *consultar os custos* ou *consultar os contratos*, e a IA chama cada uma quando precisa. No Copilot da empresa, ligar um MCP **sempre passa pelo TI**: no {app}, o caminho está abaixo. O ERP de teste da Cervejaria Mandacaru é fictício, só tem dados inventados, só aceita leitura e não pede senha, então serve para o TI testar sem risco.",
+  "passos": [
+    {
+      "titulo": "Combine com o TI",
+      "variantes": {
+        "chat": {
+          "texto": [
+            "No Copilot Chat, quem cria a conexão é um administrador do Microsoft 365, com o papel de **Global Administrator** ou **AI Administrator**. Você não consegue fazer isso sozinho, e é bom que seja assim.",
+            "Mande o pedido abaixo ao TI. Ele já traz tudo o que o administrador precisa."
+          ],
+          "arquivo": "E-mail para o TI",
+          "codigo": "Assunto: Teste de conector MCP no Microsoft 365 Copilot\n\nOlá,\n\nQueremos testar um conector MCP no Copilot Chat, com um servidor de demonstração que só tem dados fictícios (o ERP de uma cervejaria inventada, usado na masterclass do Inteli).\n\n- Caminho: Microsoft 365 admin center > Copilot > Connectors > Gallery > Create a new connector > Connect to MCP server\n- Nome: Mandacaru ERP (teste)\n- URL do servidor: https://mandacaru-erp.rmnicola.workers.dev/mcp\n- Autenticação: nenhuma (No Auth); o servidor é público e só tem dados inventados\n- Ferramentas: quatro, todas só de leitura (custos, produção, contratos e a lista de fábricas)\n\nPodemos liberar só para o nosso grupo, com o staged rollout?\n\nObrigado!"
+        },
+        "studio": {
+          "texto": [
+            "No Copilot Studio, você mesmo monta um agente e liga o MCP nele, **se** o TI tiver liberado o acesso ao Copilot Studio e aos conectores para a sua conta. As políticas de dados da empresa valem para o MCP como para qualquer conector.",
+            "Abra **copilotstudio.microsoft.com** com a conta da empresa. Se aparecer uma tela de bloqueio ou de licença, peça ao TI o acesso ao Copilot Studio, dizendo que é para testar um servidor MCP de demonstração, com dados fictícios."
+          ]
+        }
+      }
+    },
+    {
+      "titulo": "Crie a conexão",
+      "variantes": {
+        "chat": {
+          "texto": [
+            "Isto é o que o administrador faz, para você saber o que pedir. No **Microsoft 365 admin center**: **Copilot** > **Connectors** > aba **Gallery**.",
+            "Em **Create a new connector**, ele escolhe **Connect to MCP server**, preenche **Display name**, **Description** e **Base URL** com a URL do servidor, escolhe a autenticação e salva.",
+            "Depois, libera para um grupo pequeno (**Staged rollout**) antes de liberar para todos."
+          ]
+        },
+        "studio": {
+          "texto": [
+            "Crie um agente novo, com o nome *Fechamento de custos*.",
+            "Na página **Tools** do agente, clique em **Add a tool** > **New tool** > **Model Context Protocol**.",
+            "Preencha **Server name** com `erp`, **Server description** com a descrição abaixo e **Server URL** com `https://mandacaru-erp.rmnicola.workers.dev/mcp`. Em autenticação, escolha **None**. Clique em **Create** e depois em **Add to agent**."
+          ],
+          "arquivo": "Server description",
+          "codigo": "ERP da Cervejaria Mandacaru (fictícia): custos industriais orçados e realizados por fábrica e pacote, produção em hectolitros e contratos de fornecimento."
+        }
+      }
+    },
+    {
+      "titulo": "Ligue a conexão no seu Copilot",
+      "variantes": {
+        "chat": {
+          "texto": [
+            "Quando o TI avisar que liberou, abra o Copilot Chat e procure a conexão nas configurações das fontes (**Settings** > **Sources**). Ligue a *Mandacaru ERP (teste)*."
+          ]
+        },
+        "studio": {
+          "texto": [
+            "Use o painel de teste do agente, à direita, para fazer os pedidos do próximo passo. Na primeira chamada, o Copilot Studio pede para criar a conexão: confirme."
+          ]
+        }
+      }
+    },
+    {
+      "titulo": "Peça como na demonstração",
+      "texto": [
+        "Faça o mesmo pedido da masterclass. Repare se o Copilot consulta o sistema antes de responder: ele deve trazer os custos e, para explicar os desvios, a produção e os contratos."
+      ],
+      "arquivo": "Prompt",
+      "codigo": "Você é analista de planejamento e performance da Cervejaria Mandacaru.\n\nTarefa: analise o orçado contra o realizado dos custos industriais de novembro, por fábrica e por pacote.\n\nFonte: só o ERP. Use consultar_custos; para desvios de volume, consultar_producao; para desvios de preço, consultar_contratos.\n\nRegras:\n- Calcule a variação em R$ e %, o efeito preço e o efeito volume.\n- Desvio relevante: acima de 5% e de R$ 50 mil.\n- Causa só com dado do ERP. Sem dado, a causa vira pergunta para o dono do pacote.\n\nFormato: tabela dos desvios relevantes; para cada um, o que o ERP explica ou a pergunta; no fim, as perguntas para os donos dos pacotes.",
+      "tabela": {
+        "titulo": "Gabarito: os quatro desvios relevantes de novembro",
+        "cabecalho": [
+          "Fábrica e pacote",
+          "Variação",
+          "Causa no ERP"
+        ],
+        "linhas": [
+          [
+            "Litoral · Malte",
+            "+R$ 530.050,00 (+8,9%)",
+            "a fábrica produziu 8,8% a mais; o custo por hectolitro ficou igual"
+          ],
+          [
+            "Sertão · Energia elétrica",
+            "+R$ 277.160,00 (+18,1%)",
+            "o contrato no mercado livre venceu em 31/10"
+          ],
+          [
+            "Litoral · Manutenção",
+            "+R$ 251.700,00 (+34,9%)",
+            "nenhuma: tem de virar pergunta"
+          ],
+          [
+            "Agreste · Frete primário",
+            "+R$ 235.650,00 (+21,8%)",
+            "gatilho do diesel, reajuste de 19,3%"
+          ]
+        ]
+      },
+      "depois": [
+        "Se o Copilot inventou uma causa para a manutenção da Litoral, em vez de perguntar, é a deixa para a conversa sobre o que pedir e como conferir."
+      ]
+    },
+    {
+      "titulo": "Pense no sistema de vocês",
+      "texto": [
+        "O ERP da Mandacaru é um brinquedo. A pergunta que fica para o programa de janeiro: que sistema, se o Copilot pudesse consultar, mudaria o seu mês? O SAP, a base de custos, o cadastro de fornecedores, o painel de performance?",
+        "Leve a resposta para o TI junto com a pergunta de governança: quem autoriza cada acesso, só leitura ou também escrita, e como ver depois o que o agente consultou."
+      ]
+    }
+  ],
+  "problemas": [
+    [
+      "Não existe Connectors no admin center.",
+      "O recurso depende da licença Microsoft 365 Copilot e pode estar em liberação gradual no tenant. O TI consegue ver isso no roadmap do Microsoft 365.",
+      "chat"
+    ],
+    [
+      "O Copilot Studio não abre ou pede licença.",
+      "O acesso ao Copilot Studio é liberado pelo TI. Sem ele, use o caminho do Copilot Chat, pedindo o conector ao administrador.",
+      "studio"
+    ],
+    [
+      "A ferramenta Model Context Protocol não aparece.",
+      "Pode estar bloqueada pelas políticas de dados (DLP) do ambiente. Peça ao TI para liberar conectores personalizados no ambiente em que você cria o agente.",
+      "studio"
+    ],
+    [
+      "O Copilot respondeu sem consultar o sistema.",
+      "Confira se a conexão está ligada e peça explicitamente: *use o ERP para consultar os custos, a produção e os contratos*."
+    ]
+  ]
+}

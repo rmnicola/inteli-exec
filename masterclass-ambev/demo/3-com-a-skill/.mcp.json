@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "erp": {
+      "type": "http",
+      "url": "https://mandacaru-erp.rmnicola.workers.dev/mcp"
+    }
+  }
+}
