@@ -25,9 +25,13 @@ Só o ERP, pelo servidor `erp`: `consultar_custos`, `consultar_producao` e `cons
 
 ## Saída
 
-1. Uma tabela com os desvios relevantes, do maior para o menor: fábrica, pacote, variação (R$ e %), efeito preço, efeito volume.
-2. Para cada desvio, uma linha: **o que o ERP explica**, citando o dado (produção, contrato), ou **sem explicação no ERP**.
-3. Uma lista curta de perguntas para o dono de cada pacote sem explicação.
+Um **Artifact do Claude**, compartilhável, com uma página só, na identidade visual do Inteli (`identidade-inteli.md`, nesta pasta). Conciso e visual, para ler em 30 segundos:
+
+1. No alto, **quanto**: o total orçado, o realizado e o desvio em reais e em %.
+2. Um gráfico de barras com os desvios relevantes, separando efeito preço e efeito volume.
+3. Para cada desvio relevante, um cartão com **quanto** e **por quê**: o dado do ERP que explica, ou, sem dado, a pergunta para o dono do pacote.
+
+Na conversa, responda só com o link do artefato e uma frase de resumo.
 
 ## Regras
 

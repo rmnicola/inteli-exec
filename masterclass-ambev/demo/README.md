@@ -21,7 +21,7 @@ Os prompts estão nos slides 22 a 25 do deck, cada um com um botão **copiar pro
 | Pasta | O que tem |
 |---|---|
 | `1-so-a-planilha` | só `custos-novembro.csv`: volume e preço, orçado e realizado. Sem produção e sem contratos |
-| `2-com-o-erp` | só o `.mcp.json` do servidor `erp` e a permissão para as quatro ferramentas de leitura e para o Python |
+| `2-com-o-erp` | o `.mcp.json` do servidor `erp`, a `identidade-inteli.md` (cores, fontes e regras para o artefato) e a permissão para as ferramentas de leitura, o Python e o Artifact |
 | `3-com-a-skill` | o mesmo, mais a skill `variacao-custo-industrial`, que guarda o prompt do ato 3 como procedimento |
 
 ## Os atos
@@ -30,13 +30,14 @@ Os prompts estão nos slides 22 a 25 do deck, cada um com um botão **copiar pro
 |---|---|---|---|
 | 1 · só a planilha | `cd ~/demo-masterclass/1-so-a-planilha && claude` | A conta está certa, mas a causa não está na planilha | Separou preço de volume e ofereceu hipóteses com cara de resposta ("bandeira tarifária, fim de contrato no mercado livre ou multa de demanda"). Não tinha como saber que a Litoral produziu 8,8% a mais |
 | 2 · com o sistema | `/exit`, `cd ../2-com-o-erp && claude` | O ciclo do ReAct: custos, produção, contratos | Achou as três causas que estão no ERP (produção, contrato de energia vencido, gatilho do diesel). Na manutenção da Litoral, ainda escreveu "uma hipótese plausível" |
-| 3 · com o prompt certo | `/clear` na mesma pasta | Papel, tarefa, fonte, regras e formato | Calculou em Python, filtrou os 4 desvios relevantes, explicou 3 com dado do ERP e transformou a manutenção em perguntas para o dono do pacote |
-| 4 · com a skill | `/exit`, `cd ../3-com-a-skill && claude` | O prompt certo guardado como skill: o pedido cabe numa linha | Mesmo resultado do ato 3 |
+| 3 · com o prompt certo | `/clear` na mesma pasta | Papel, tarefa, fonte, regras e formato; a resposta é um artefato do Claude, de uma página, na identidade do Inteli | Em 1min30: calculou em Python, filtrou os 4 desvios relevantes, explicou 3 com dado do ERP e destacou a manutenção como pergunta, numa página com o total, o gráfico de preço contra volume e um cartão por desvio |
+| 4 · com a skill | `/exit`, `cd ../3-com-a-skill && claude` | O prompt certo guardado como skill: o pedido cabe numa linha | O mesmo artefato do ato 3 |
 
 ## Se algo sair diferente
 
 - **O ato 1 se recusa a dar causas.** Bons modelos avisam que a planilha não explica o motivo. Aproveite: é exatamente o ponto. A resposta certa estava num sistema que ele não via.
 - **O servidor não responde.** Teste antes no navegador: `https://mandacaru-erp.rmnicola.workers.dev/api/custos`. Para rodar local: `npx wrangler dev --port 8788` na pasta do servidor, e troque a URL do `.mcp.json` por `http://localhost:8788/mcp`.
+- **O artefato não é publicado.** A ferramenta de Artifact só existe no Claude Code interativo, com a conta do claude.ai. Se ela faltar, ele salva a página como HTML na pasta: abra no navegador. Confira no ensaio que o link sai.
 - **O ato 2 já sai perfeito.** Mostre então a diferença do ato 3 na forma: a conta em Python, o critério de relevância e as perguntas no fim.
 
 ## Gabarito (novembro de 2026)

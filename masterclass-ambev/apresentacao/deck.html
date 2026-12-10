@@ -572,7 +572,7 @@
       <div class="parte"><b>Tarefa</b><span>orçado contra realizado de novembro</span></div>
       <div class="parte"><b>Fonte</b><span>só o ERP: custos, produção e contratos</span></div>
       <div class="parte"><b>Regras</b><span>conta em Python; causa só com dado do ERP</span></div>
-      <div class="parte"><b>Formato</b><span>desvios, causa ou pergunta</span></div>
+      <div class="parte"><b>Formato</b><span>artefato de uma página: quanto e por quê</span></div>
     </div>
     <template class="prompt-completo">Você é analista de planejamento e performance da Cervejaria Mandacaru.
 
@@ -585,9 +585,9 @@ Regras:
 - Desvio relevante: acima de 5% e de R$ 50 mil.
 - Causa só com dado do ERP. Sem dado, a causa vira pergunta para o dono do pacote.
 
-Formato: tabela dos desvios relevantes; para cada um, o que o ERP explica ou a pergunta; no fim, as perguntas para os donos dos pacotes.</template>
+Formato: um Artifact do Claude, compartilhável, com uma página só, na identidade visual do Inteli (identidade-inteli.md). Conciso e visual: quanto o custo desviou no total; os desvios relevantes num gráfico; e, para cada um, quanto e por quê, ou a pergunta para o dono do pacote.</template>
     <button type="button" class="copiar">copiar prompt</button>
-    <aside class="notas">Digite /clear para começar uma conversa limpa e cole o prompt (o botão copia o texto inteiro; o slide mostra só as cinco partes). É o few-shot do GPT-3 aplicado: papel, tarefa, fonte, regras e formato. No ensaio, ele calculou em Python, filtrou os quatro desvios relevantes, explicou três com dado do ERP e transformou a manutenção da Litoral em perguntas para o dono do pacote: por que as ordens de serviço subiram 19,7% se a produção subiu 8,8%? Achou até uma coisa que ninguém pediu: no frete do Agreste, as viagens subiram 2,1% enquanto a produção caiu. Separou o que sabe do que não sabe.</aside>
+    <aside class="notas">Digite /clear para começar uma conversa limpa e cole o prompt (o botão copia o texto inteiro; o slide mostra só as cinco partes). É o few-shot do GPT-3 aplicado: papel, tarefa, fonte, regras e formato. O formato agora é um artefato do Claude: uma página na identidade do Inteli, com o total, um gráfico de preço contra volume e um cartão por desvio dizendo quanto e por quê. Abra o link na tela: é compartilhável, dá para mandar para a diretoria. No ensaio (1min30), ele explicou três desvios com dado do ERP e destacou a manutenção da Litoral como pergunta para o dono do pacote, porque o ERP não explica. Separou o que sabe do que não sabe, e entregou pronto para circular.</aside>
   </section>
 
 
@@ -599,7 +599,7 @@ Formato: tabela dos desvios relevantes; para cada um, o que o ERP explica ou a p
     <p class="pasta">~/demo-masterclass/3-com-a-skill</p>
     <p class="prompt-a">Analise o orçado contra o realizado de novembro das nossas fábricas.</p>
     <button type="button" class="copiar">copiar prompt</button>
-    <aside class="notas">/exit, cd ../3-com-a-skill e claude. Mesmo ERP, mas agora a pasta tem uma skill: o prompt do ato 3, guardado como procedimento. Por isso o pedido cabe numa linha. Mostre na tela que ele carrega a skill antes de consultar o ERP. O resultado do ensaio foi o mesmo do ato 3. É o que o time pode fazer no Copilot amanhã: o passo a passo da página traz essa skill pronta, numa versão que lê a planilha. Qualquer tarefa que vocês repetem todo mês vira uma skill.</aside>
+    <aside class="notas">/exit, cd ../3-com-a-skill e claude. Mesmo ERP, mas agora a pasta tem uma skill: o prompt do ato 3, guardado como procedimento. Por isso o pedido cabe numa linha. Mostre na tela que ele carrega a skill antes de consultar o ERP. O resultado é o mesmo artefato do ato 3. É o que o time pode fazer no Copilot amanhã: o passo a passo da página traz essa skill pronta, numa versão que lê a planilha. Qualquer tarefa que vocês repetem todo mês vira uma skill.</aside>
   </section>
 
   <!-- O que mudou entre as três respostas -->
