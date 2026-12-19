@@ -1,0 +1,4 @@
+# Senado BR MCP: dados abertos do Senado Federal, remoto, sem cadastro.
+# Código: https://github.com/SidneyBissoli/senado-br-mcp-cloudflare (MIT)
+[mcp_servers.senado]
+url = "https://senado.sidneybissoli.com/mcp"
